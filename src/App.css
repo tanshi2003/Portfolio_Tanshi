@@ -801,3 +801,51 @@ body.menu-open { overflow: hidden; }
 .contact-detail a:hover { color:#7051bf !important; }
 .contact-socials a { border-color:#cfc4e0 !important; color:#655d71 !important; }
 .contact-socials a:hover { border-color:#7051bf !important; color:#7051bf !important; }
+
+
+/* Final monochrome two-colour system: charcoal + off-white only */
+:root { --accent:#e9ece8 !important; }
+.home,.projects,.services { background:#111315 !important; color:#f1f1ee !important; }
+.about,.skills,.contact { background:#f1f0ec !important; color:#20231f !important; }
+.services { background:#111315 !important; }
+.services .section-kicker,.services .title,.services .title span,.services .section-heading-note { color:#f1f1ee !important; }
+.services .service-card { background:#191b1d !important; border-color:#343638 !important; }
+.services .service-card:hover { background:#202224 !important; border-color:#777a7b !important; }
+.services .service-card h3 { color:#f1f1ee !important; }
+.services .service-card p { color:#b2b4b3 !important; }
+.services .service-tags span { color:#d0d1d0 !important; border-color:#444647 !important; background:#202224 !important; }
+.services .service-icon { border-color:#555758 !important; color:#f1f1ee !important; background:#222426 !important; }
+.services .service-visual { border-color:#333536 !important; }
+.service-card-web,.service-card-flow,.service-card-ai { --svc:#d5d6d5 !important; --svc-rgb:213,214,213 !important; }
+.service-card-web .service-visual,.service-card-flow .service-visual,.service-card-ai .service-visual { background:radial-gradient(ellipse at 55% 50%,rgba(220,220,220,.08),transparent 60%),#181a1c !important; }
+.flow-lines { background:linear-gradient(90deg,transparent,rgba(220,220,220,.35),transparent) !important; }
+.flow-lines i,.flow-node,.flow-pulse { border-color:rgba(220,220,220,.24) !important; }
+.flow-node { background:#232526 !important; }
+.flow-node span { color:#bfc1c1 !important; }
+.flow-node b,.flow-pulse { background:#d4d5d4 !important; }
+.flow-pulse { box-shadow:0 0 16px #bfc0c0 !important; }
+.skills-title,.skills .title,.skills-card-heading h2,.skills-chip-icon,.skills-card-icon { color:#20231f !important; }
+.skills-title em,.skills-kicker,.skills-heading-row p { color:#686b65 !important; }
+.skills-category-card { background:#faf9f6 !important; border-color:#d8d5ce !important; }
+.skills-category-card:hover { background:#fff !important; border-color:#aaa9a5 !important; }
+.skills-chip { background:#f4f2ee !important; border-color:#ddd9d2 !important; color:#565650 !important; }
+.skills-chip:hover { background:#fff !important; border-color:#aaa9a5 !important; color:#20231f !important; }
+.contact .section-kicker,.contact-copy h2,.contact-copy h2 span { color:#20231f !important; }
+.contact-copy p { color:#625e59 !important; }
+.contact-panel { background:#faf9f6 !important; border-color:#d0cfca !important; }
+.contact-details { border-color:#d0cfca !important; }
+.contact-detail-icon { color:#20231f !important; border-color:#d0cfca !important; }
+.contact-detail small { color:#77746f !important; }
+.contact-detail a,.contact-detail strong { color:#353330 !important; }
+.contact-detail a:hover,.contact-socials a:hover { color:#20231f !important; }
+.contact-socials a { border-color:#c9c8c3 !important; color:#655f59 !important; }
+.projects .section-kicker,.projects-heading-copy .section-kicker,.projects-title-dot,.projects .title span { color:#f1f1ee !important; }
+.filter-btn:hover,.filter-btn.active { color:#f1f1ee !important; border-color:#a4a5a5 !important; background:rgba(255,255,255,.08) !important; }
+.project-modal-carousel-nav button:hover,.project-modal-carousel-nav span,.project-orbit-arrow:hover { color:#f1f1ee !important; }
+.project-orbit-arrow { border-color:rgba(220,220,220,.25) !important; background:linear-gradient(145deg,#252728,#141516) !important; }
+.project-orbit-arrow:hover { border-color:rgba(220,220,220,.6) !important; }
+.project-orbit-progress span.active { background:#e2e2e0 !important; box-shadow:0 0 12px rgba(220,220,220,.35) !important; }
+.about-summary::after { background:#777a78 !important; }
+.about-pill svg,.exp-icon,.exp-points li::before { color:#666966 !important; background-color:#777a78 !important; }
+.about-cv-btn { background:#202321 !important; border-color:#202321 !important; }
+.about-cv-btn:hover { background:#383a38 !important; border-color:#383a38 !important; }
