@@ -849,3 +849,34 @@ body.menu-open { overflow: hidden; }
 .about-pill svg,.exp-icon,.exp-points li::before { color:#666966 !important; background-color:#777a78 !important; }
 .about-cv-btn { background:#202321 !important; border-color:#202321 !important; }
 .about-cv-btn:hover { background:#383a38 !important; border-color:#383a38 !important; }
+
+
+/* Monochrome polish: richer type hierarchy and soft silver icon treatment */
+:root { --accent:#c7cac8 !important; }
+.section-kicker,.skills-kicker { letter-spacing:.16em !important; font-size:11px !important; }
+.title,.skills-title,.contact-copy h2 { letter-spacing:-.065em !important; }
+.title span,.contact-copy h2 span,.skills-title em { color:#7b7e7c !important; }
+.home .text-2 span { color:#c7cac8 !important; }
+.home .hero-period,.home .typing,.home .typed-cursor { color:#c7cac8 !important; }
+.home .button-primary { background:#e5e6e4 !important; border-color:#e5e6e4 !important; color:#171819 !important; }
+.home .button-primary:hover { background:#c7cac8 !important; border-color:#c7cac8 !important; }
+.services .title span { color:#c7cac8 !important; }
+.service-icon { width:44px !important; height:44px !important; border-radius:12px !important; background:#262829 !important; color:#d5d7d6 !important; border:1px solid #454748 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.05) !important; }
+.service-card h3 { font-size:21px !important; letter-spacing:-.04em !important; }
+.service-card p { color:#b0b2b1 !important; }
+.service-tags span { border-radius:999px !important; color:#c3c5c4 !important; background:#222425 !important; border-color:#414344 !important; }
+.skills-card-icon,.skills-chip-icon { color:#777b79 !important; }
+.skills-card-icon { width:42px !important; height:42px !important; display:grid !important; place-items:center !important; border-radius:12px !important; background:#e7e6e2 !important; border:1px solid #d3d2ce !important; }
+.skills-chip-icon { font-size:17px !important; }
+.about-pill svg,.exp-icon,.contact-detail-icon { color:#777b79 !important; }
+.about-pill { background:#f5f4f1 !important; border-color:#d5d3ce !important; }
+.exp-icon { background:#e7e6e2 !important; border-color:#d3d2ce !important; color:#777b79 !important; border-radius:10px !important; }
+.exp-card:hover { border-color:#aaa9a5 !important; }
+.contact .section-kicker { color:#777b79 !important; }
+.contact-copy h2 span { color:#777b79 !important; }
+.contact-detail-icon { background:#e7e6e2 !important; border-radius:10px !important; color:#777b79 !important; }
+.contact-socials a { background:#f5f4f1 !important; border-radius:10px !important; color:#777b79 !important; }
+.contact-socials a:hover { background:#e7e6e2 !important; color:#303332 !important; }
+.projects .section-kicker,.projects-title-dot { color:#c7cac8 !important; }
+.project-orbit-arrow { color:#d2d4d3 !important; }
+.project-orbit-arrow:hover { color:#f1f1ee !important; }
