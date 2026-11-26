@@ -776,3 +776,20 @@ body.menu-open { overflow: hidden; }
 .about .exp-icon { background:#232133; border-color:rgba(182,164,255,.25); color:#b6a4ff; }
 .about .exp-duration { background:#232133; border-color:#353342; color:#aaa0ce; }
 .about .exp-points li::before { background:#b6a4ff; }
+
+
+/* About section: teal accents to distinguish it from purple Services */
+.about { background:linear-gradient(145deg,#10191b 0%,#132022 54%,#141c20 100%); }
+.about .section-kicker { color:#80d9d1; }
+.about .title span { color:#80d9d1; }
+.about .about-summary { background:#172426; border-color:#344747; }
+.about .about-summary::after { background:#80d9d1; }
+.about .about-pill { border-color:#344747; background:#182526; color:#c0d1ce; }
+.about .about-pill svg { color:#80d9d1; }
+.about .about-cv-btn { background:#80d9d1; border-color:#80d9d1; color:#102020; }
+.about .about-cv-btn:hover { background:#9ce6df; border-color:#9ce6df; color:#102020; }
+.about .exp-card { background:#172123; border-color:#344747; }
+.about .exp-card:hover { border-color:#5b8b87; }
+.about .exp-icon { background:#1d3031; border-color:rgba(128,217,209,.3); color:#80d9d1; }
+.about .exp-duration { background:#1d3031; border-color:#344747; color:#91c9c3; }
+.about .exp-points li::before { background:#80d9d1; }
