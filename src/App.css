@@ -760,3 +760,44 @@ body.menu-open { overflow: hidden; }
 @media(max-width:900px){ .project-orbit-arrow{width:54px;height:74px;border-radius:13px}.orbit-arrow-glyph{font-size:38px}.orbit-arrow-label{font-size:7px}.project-orbit-prev{left:8px}.project-orbit-next{right:8px} }
 @media(max-width:600px){ .project-orbit-arrow{top:auto;bottom:14px;width:46px;height:52px;gap:1px;background:rgba(17,23,18,.96)}.project-orbit-prev{left:14px;transform:rotateY(12deg) rotateZ(-4deg)}.project-orbit-next{right:14px;transform:rotateY(-12deg) rotateZ(4deg)}.project-orbit-prev:hover{transform:translateX(-3px) rotateY(18deg) rotateZ(-5deg) scale(1.05)}.project-orbit-next:hover{transform:translateX(3px) rotateY(-18deg) rotateZ(5deg) scale(1.05)}.orbit-arrow-glyph{font-size:28px}.orbit-arrow-label{font-size:6px}.project-orbit-progress{bottom:23px;gap:5px;padding:8px 10px}.project-orbit-progress span{width:4px;height:4px}.project-modal{margin-bottom:70px} }
 @media(prefers-reduced-motion:reduce){.project-orbit-arrow,.project-orbit-progress span{transition:none!important}}
+
+
+/* Portfolio section theme rhythm: dark / light / purple / light / dark / lavender */
+.about { background:#f1f0ec !important; color:#20231f !important; }
+.services { background:linear-gradient(140deg,#7151c9 0%,#6444b8 55%,#553a9e 100%) !important; color:#f7f5ff !important; }
+.services .section-kicker { color:#ded4ff !important; }
+.services .title, .services .title span { color:#fff !important; }
+.services .section-heading-note { color:rgba(247,245,255,.75) !important; }
+.services .service-card { background:rgba(30,19,62,.22) !important; border-color:rgba(255,255,255,.19) !important; }
+.services .service-card:hover { background:rgba(30,19,62,.32) !important; border-color:rgba(255,255,255,.38) !important; }
+.services .service-card h3 { color:#fff !important; }
+.services .service-card p { color:rgba(247,245,255,.76) !important; }
+.services .service-tags span { color:#f0eaff !important; border-color:rgba(255,255,255,.23) !important; background:rgba(255,255,255,.06) !important; }
+.services .service-icon { border-color:rgba(255,255,255,.32) !important; color:#fff !important; background:rgba(255,255,255,.08) !important; }
+.services .service-visual { border-color:rgba(255,255,255,.12) !important; }
+.services .service-card-web .web-visual,.services .service-card-flow .flow-visual,.services .service-card-ai .ai-visual { background:rgba(30,19,62,.28) !important; }
+.skills { background:#f1f0ec !important; color:#20231f !important; }
+.skills-title { color:#20231f !important; }
+.skills-title em,.skills-kicker { color:#6c4bc5 !important; }
+.skills-heading-row p { color:#686b65 !important; }
+.skills-category-card { background:#faf9f6 !important; border-color:#d8d5ce !important; }
+.skills-category-card:hover { background:#fff !important; border-color:#b7a4e2 !important; }
+.skills-card-heading h2 { color:#26252a !important; }
+.skills-card-icon,.skills-chip-icon { color:#7455c8 !important; }
+.skills-card-count { color:#77736f !important; border-color:#dedbd4 !important; }
+.skills-chip { background:#f4f2ee !important; border-color:#ddd9d2 !important; color:#565650 !important; }
+.skills-chip:hover { background:#fff !important; border-color:#a894dc !important; color:#3b2c62 !important; }
+.projects { background:#111315 !important; color:#e9ece8 !important; }
+.contact { background:#e8e5f0 !important; color:#24212b !important; }
+.contact .section-kicker { color:#7051bf !important; }
+.contact-copy h2 { color:#27232e !important; }
+.contact-copy h2 span { color:#7051bf !important; }
+.contact-copy p { color:#625e69 !important; }
+.contact-panel { background:linear-gradient(135deg,#f3f0f8,#e1dced) !important; border-color:#d0c6e1 !important; }
+.contact-details { border-color:#d0c6e1 !important; }
+.contact-detail-icon { color:#7051bf !important; border-color:#cfc4e0 !important; }
+.contact-detail small { color:#7a7482 !important; }
+.contact-detail a,.contact-detail strong { color:#35313d !important; }
+.contact-detail a:hover { color:#7051bf !important; }
+.contact-socials a { border-color:#cfc4e0 !important; color:#655d71 !important; }
+.contact-socials a:hover { border-color:#7051bf !important; color:#7051bf !important; }
