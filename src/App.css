@@ -758,3 +758,21 @@ body.menu-open { overflow: hidden; }
 @media(max-width:900px){ .project-orbit-arrow{width:54px;height:74px;border-radius:13px}.orbit-arrow-glyph{font-size:38px}.orbit-arrow-label{font-size:7px}.project-orbit-prev{left:8px}.project-orbit-next{right:8px} }
 @media(max-width:600px){ .project-orbit-arrow{top:auto;bottom:14px;width:46px;height:52px;gap:1px;background:rgba(17,23,18,.96)}.project-orbit-prev{left:14px;transform:rotateY(12deg) rotateZ(-4deg)}.project-orbit-next{right:14px;transform:rotateY(-12deg) rotateZ(4deg)}.project-orbit-prev:hover{transform:translateX(-3px) rotateY(18deg) rotateZ(-5deg) scale(1.05)}.project-orbit-next:hover{transform:translateX(3px) rotateY(-18deg) rotateZ(5deg) scale(1.05)}.orbit-arrow-glyph{font-size:28px}.orbit-arrow-label{font-size:6px}.project-orbit-progress{bottom:23px;gap:5px;padding:8px 10px}.project-orbit-progress span{width:4px;height:4px}.project-modal{margin-bottom:70px} }
 @media(prefers-reduced-motion:reduce){.project-orbit-arrow,.project-orbit-progress span{transition:none!important}}
+
+
+/* About section: match the Services dark atmosphere */
+.about { background: linear-gradient(145deg,#11151b 0%,#15161d 54%,#17131c 100%); color:var(--text); }
+.about .title, .about .about-exp-heading { color:#eceaf1; }
+.about .about-summary { background:#191922; border-color:#353342; }
+.about .about-summary-heading { color:#eceaf1; }
+.about .about-summary p { color:#9696a5; }
+.about .about-pill { border-color:#353342; color:#b8b4c2; background:#191922; }
+.about .about-pill svg { color:#b6a4ff; }
+.about .about-cv-btn { background:#b6a4ff; border-color:#b6a4ff; color:#17131c; }
+.about .about-cv-btn:hover { background:#c6b9ff; border-color:#c6b9ff; color:#17131c; }
+.about .exp-card { background:#191922; border-color:#353342; }
+.about .exp-role { color:#eceaf1; }
+.about .exp-company, .about .exp-points li { color:#9696a5; }
+.about .exp-icon { background:#232133; border-color:rgba(182,164,255,.25); color:#b6a4ff; }
+.about .exp-duration { background:#232133; border-color:#353342; color:#aaa0ce; }
+.about .exp-points li::before { background:#b6a4ff; }
