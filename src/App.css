@@ -714,10 +714,8 @@ body.menu-open { overflow: hidden; }
 
 /* Simplified presentation: keep layout, remove decorative template effects */
 .home { background: #0b0d0f; }
-.home-grid, .home-orbit, .home-glow, .console-float, .home-meta, .scroll-cue { display: none !important; }
-.hero-console { display: block !important; }
-.home-layout { grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr) !important; max-width: 1160px; column-gap: clamp(32px, 5vw, 72px); }
-@media (max-width: 760px) { .home-layout { grid-template-columns: 1fr !important; } .hero-console { width: 100%; max-width: 520px; margin-inline: auto; } }
+.home-grid, .home-orbit, .home-glow, .hero-console, .console-float, .home-meta, .scroll-cue { display: none !important; }
+.home-layout { grid-template-columns: minmax(0, 1fr) !important; max-width: 1160px; }
 .home-content { max-width: 780px; }
 .home .eyebrow { display: none; }
 .home .text-2 { font-size: clamp(48px, 7vw, 86px); }
@@ -730,7 +728,7 @@ body.menu-open { overflow: hidden; }
 .projects-lead { max-width: 540px; }
 .project-card, .project-feature, .service-card, .skills-category-card, .exp-card, .about-summary { box-shadow: none !important; }
 .project-card:hover, .project-feature:hover, .service-card:hover, .skills-category-card:hover, .exp-card:hover { transform: none; }
-.console-float { display: none !important; }
+.console-float, .hero-console { display: none !important; }
 
 
 /* Project details: directional carousel navigation */
@@ -760,27 +758,3 @@ body.menu-open { overflow: hidden; }
 @media(max-width:900px){ .project-orbit-arrow{width:54px;height:74px;border-radius:13px}.orbit-arrow-glyph{font-size:38px}.orbit-arrow-label{font-size:7px}.project-orbit-prev{left:8px}.project-orbit-next{right:8px} }
 @media(max-width:600px){ .project-orbit-arrow{top:auto;bottom:14px;width:46px;height:52px;gap:1px;background:rgba(17,23,18,.96)}.project-orbit-prev{left:14px;transform:rotateY(12deg) rotateZ(-4deg)}.project-orbit-next{right:14px;transform:rotateY(-12deg) rotateZ(4deg)}.project-orbit-prev:hover{transform:translateX(-3px) rotateY(18deg) rotateZ(-5deg) scale(1.05)}.project-orbit-next:hover{transform:translateX(3px) rotateY(-18deg) rotateZ(5deg) scale(1.05)}.orbit-arrow-glyph{font-size:28px}.orbit-arrow-label{font-size:6px}.project-orbit-progress{bottom:23px;gap:5px;padding:8px 10px}.project-orbit-progress span{width:4px;height:4px}.project-modal{margin-bottom:70px} }
 @media(prefers-reduced-motion:reduce){.project-orbit-arrow,.project-orbit-progress span{transition:none!important}}
-
-/* Background rhythm: alternating charcoal and warm paper, original accents restored */
-.home,.services,.projects { background:#0b0d0f; color:#e7ebe6; }
-.about,.skills,.contact { background:#f1f0ec; color:#20231f; }
-.skills .skills-title,.skills .skills-card-heading h2 { color:#20231f; }
-.skills .skills-title em,.skills-kicker { color:#6b4fc4; }
-.skills-heading-row p { color:#686b65; }
-.skills-category-card { background:#faf9f6; border-color:#d8d5ce; }
-.skills-category-card:hover { background:#fff; border-color:#b7a4e2; }
-.skills-card-icon,.skills-chip-icon { color:#7455c8; }
-.skills-chip { background:#f4f2ee; border-color:#ddd9d2; color:#565650; }
-.skills-chip:hover { background:#fff; border-color:#a894dc; color:#3b2c62; }
-.contact .section-kicker { color:#7051bf; }
-.contact-copy h2 { color:#27232e; }
-.contact-copy h2 span { color:#7051bf; }
-.contact-copy p { color:#625e69; }
-.contact-panel { background:linear-gradient(135deg,#f3f0f8,#e1dced); border-color:#d0c6e1; }
-.contact-details { border-color:#d0c6e1; }
-.contact-detail-icon { color:#7051bf; border-color:#cfc4e0; background:#f3f0f8; }
-.contact-detail small { color:#7a7482; }
-.contact-detail a,.contact-detail strong { color:#35313d; }
-.contact-detail a:hover { color:#7051bf; }
-.contact-socials a { border-color:#cfc4e0; color:#655d71; background:#f3f0f8; }
-.contact-socials a:hover { border-color:#7051bf; color:#7051bf; background:#e1dced; }
