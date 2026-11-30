@@ -23,7 +23,7 @@ export default function Skills(){
    <div className="skills-heading">
     <span className="skills-kicker">SKILLS & TECHNOLOGIES</span>
     <div className="skills-heading-row">
-     <h1 className="skills-title">My tech <em>stack.</em></h1>
+     <h1 className="skills-title">My tech <em>stack</em></h1>
      <p>A toolkit shaped by building real projects, experimenting with ideas, and learning by doing.</p>
     </div>
    </div>

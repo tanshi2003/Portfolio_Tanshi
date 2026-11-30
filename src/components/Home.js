@@ -42,8 +42,8 @@ const Home = () => {
     <section className="home" id="home">
       <div className="max-width home-layout">
         <div className="home-content">
-          <p className="text-1">Hi, I'm Tanshi Khandelwal.</p>
-          <h1 className="text-2">I build software<br /><span>with purpose.</span></h1>
+          <p className="text-1">Hi, I'm Tanshi Khandelwal!</p>
+          <h1 className="text-2">I build software<br /><span>with purpose</span></h1>
           <div className="text-3">
             <span className="typing-label">I work in</span>
             <span className="typing" ref={typedRef} />

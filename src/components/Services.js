@@ -24,7 +24,7 @@ const Services = () => (
  <section className="services section-dark" id="services">
   <div className="max-width">
    <div className="section-heading reveal">
-    <div><span className="section-kicker">WHAT I DO</span><h2 className="title">From idea to <span>implementation.</span></h2></div>
+    <div><span className="section-kicker">WHAT I DO</span><h2 className="title">From idea to <span>implementation</span></h2></div>
     <p className="section-heading-note">A practical mix of product thinking, engineering fundamentals, and a bias toward useful outcomes.</p>
    </div>
    <div className="serv-content">
