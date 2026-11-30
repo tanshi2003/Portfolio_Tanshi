@@ -4,15 +4,39 @@ import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
 
 const Home = () => {
   const typedRef = useRef(null);
+  const portraitRef = useRef(null);
+
   useEffect(() => {
-    if (!typedRef.current) return undefined;
+    if (!typedRef.current) return;
     const typed = new Typed(typedRef.current, {
       strings: ['AI Product Engineering', 'Full-stack Development', 'Automation & LLM Evaluation'],
-      typeSpeed: 48, backSpeed: 28, backDelay: 1500, startDelay: 700,
-      loop: true, smartBackspace: true, showCursor: true,
+      typeSpeed: 48,
+      backSpeed: 28,
+      backDelay: 1500,
+      startDelay: 700,
+      loop: true,
+      smartBackspace: true,
+      showCursor: true,
     });
     return () => typed.destroy();
   }, []);
+
+  const handleMouseMove = (event) => {
+    const card = portraitRef.current;
+    if (!card) return;
+    const bounds = card.getBoundingClientRect();
+    const px = (event.clientX - bounds.left) / bounds.width;
+    const py = (event.clientY - bounds.top) / bounds.height;
+    card.style.setProperty('--tilt-x', `${(0.5 - py) * 12}deg`);
+    card.style.setProperty('--tilt-y', `${(px - 0.5) * 14}deg`);
+  };
+
+  const resetTilt = () => {
+    const card = portraitRef.current;
+    if (!card) return;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+  };
 
   return (
     <section className="home" id="home">
@@ -20,34 +44,42 @@ const Home = () => {
         <div className="home-content">
           <p className="text-1">Hi, I'm Tanshi Khandelwal.</p>
           <h1 className="text-2">I build software<br /><span>with purpose.</span></h1>
-          <div className="text-3"><span className="typing-label">I work in</span><span className="typing" ref={typedRef} /></div>
+          <div className="text-3">
+            <span className="typing-label">I work in</span>
+            <span className="typing" ref={typedRef} />
+          </div>
           <p className="home-description">I work across full-stack development, AI-enabled workflows, and product quality, turning complex ideas into reliable, useful experiences.</p>
           <div className="home-actions">
             <a className="button button-primary" href="#projects">View my work <FaArrowUpRightFromSquare /></a>
             <a className="button button-quiet" href="https://mail.google.com/mail/?view=cm&fs=1&to=tanshikhandelwal03@gmail.com" target="_blank" rel="noreferrer">Get in touch</a>
           </div>
         </div>
-        <aside className="hero-console" aria-label="Code preview showing a software project interface">
-          <div className="console-chrome">
-            <div className="console-lights"><i /><i /><i /></div>
-            <span>project.config.js</span>
-            <span className="console-live"><i /> LIVE PREVIEW</span>
+
+        <aside className="home-portrait-stage" aria-label="Animated portrait of Tanshi">
+          <div className="portrait-halo" />
+          <div className="portrait-ring portrait-ring-a" />
+          <div className="portrait-ring portrait-ring-b" />
+          <div className="portrait-card" ref={portraitRef} onMouseMove={handleMouseMove} onMouseLeave={resetTilt}>
+            <div className="portrait-photo-wrap">
+              <img src="/images/tanshi.jpg" alt="Tanshi Khandelwal" className="portrait-photo" />
+              <div className="portrait-photo-shade" />
+              <div className="portrait-sheen" />
+            </div>
+            <div className="portrait-card-edge" />
           </div>
-          <div className="console-body">
-            <div className="console-line"><span className="console-muted">01</span><span className="console-purple">const</span> <span className="console-blue">portfolio</span> = {'{'}</div>
-            <div className="console-line console-indent"><span className="console-muted">02</span><span className="console-key">focus</span>: <span className="console-green">'building useful things'</span>,</div>
-            <div className="console-line console-indent"><span className="console-muted">03</span><span className="console-key">stack</span>: [</div>
-            <div className="console-line console-indent-2"><span className="console-muted">04</span><span className="console-green">'React'</span>, <span className="console-green">'Node.js'</span>, <span className="console-green">'Python'</span>,</div>
-            <div className="console-line console-indent-2"><span className="console-muted">05</span><span className="console-green">'AI / Automation'</span></div>
-            <div className="console-line console-indent"><span className="console-muted">06</span>],</div>
-            <div className="console-line console-indent"><span className="console-muted">07</span><span className="console-key">approach</span>: <span className="console-green">'curious → build → improve'</span></div>
-            <div className="console-line"><span className="console-muted">08</span>{'}'};</div>
-            <div className="console-prompt"><span className="console-muted">09</span><b>›</b><span className="console-command">npm run build</span><i /></div>
+
+          <div className="portrait-chip portrait-chip-ai"><i /> AI & Automation</div>
+          <div className="portrait-chip portrait-chip-react"><span>✳</span> React / Node</div>
+          <div className="portrait-chip portrait-chip-python"><span>⌘</span> Python</div>
+
+          <div className="portrait-signature">
+            <span className="portrait-signature-rule" />
+            <div><strong>Tanshi Khandelwal</strong><small>ENGINEER · BUILDER · EXPLORER</small></div>
           </div>
-          <div className="console-footer"><span><i /> BUILD READY</span><span>REACT · NODE · PYTHON</span></div>
         </aside>
       </div>
     </section>
   );
 };
+
 export default Home;
