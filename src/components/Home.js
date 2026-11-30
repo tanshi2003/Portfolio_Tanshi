@@ -61,8 +61,16 @@ const Home = () => {
           <div className="portrait-ring portrait-ring-b" />
           <div className="portrait-card" ref={portraitRef} onMouseMove={handleMouseMove} onMouseLeave={resetTilt}>
             <div className="portrait-photo-wrap">
-              <img src="/images/tanshi.jpg" alt="Tanshi Khandelwal" className="portrait-photo" />
+              <img src={`${process.env.PUBLIC_URL}/images/tanshi.jpg`} alt="Tanshi Khandelwal" className="portrait-photo" />
               <div className="portrait-photo-shade" />
+              <div className="portrait-photo-label" aria-hidden="true">
+                <span>PROFILE / 01</span>
+                <i />
+              </div>
+              <div className="portrait-signature">
+                <span className="portrait-signature-rule" />
+                <div><strong>Tanshi Khandelwal</strong><small>ENGINEER · BUILDER · EXPLORER</small></div>
+              </div>
               <div className="portrait-sheen" />
             </div>
             <div className="portrait-card-edge" />
@@ -71,11 +79,6 @@ const Home = () => {
           <div className="portrait-chip portrait-chip-ai"><i /> AI & Automation</div>
           <div className="portrait-chip portrait-chip-react"><span>✳</span> React / Node</div>
           <div className="portrait-chip portrait-chip-python"><span>⌘</span> Python</div>
-
-          <div className="portrait-signature">
-            <span className="portrait-signature-rule" />
-            <div><strong>Tanshi Khandelwal</strong><small>ENGINEER · BUILDER · EXPLORER</small></div>
-          </div>
         </aside>
       </div>
     </section>

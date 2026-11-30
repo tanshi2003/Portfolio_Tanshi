@@ -160,7 +160,7 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectDirection, setProjectDirection] = useState(1);
   const reduceMotion = useReducedMotion();
-  const featured = projects.find((project) => project.title === 'TeleCRM');
+  const featured = projects.find((project) => project.title === 'FrameCheck');
   const otherProjects = projects.filter((project) => project !== featured);
   const filteredProjects = useMemo(
     () =>
@@ -235,14 +235,14 @@ const Projects = () => {
 
         {activeFilter === 'All' && featured && (
           <motion.article className="project-feature" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
-            <button type="button" className="project-feature-image" onClick={() => openProject(featured)} aria-label="Open TeleCRM details">
-              <img src={featured.image} alt="TeleCRM application preview" loading="lazy" />
+            <button type="button" className="project-feature-image" onClick={() => openProject(featured)} aria-label={`Open ${featured.title} details`}>
+              <img src={featured.image} alt={`${featured.title} preview`} loading="lazy" />
               <span className="project-feature-arrow">↗</span>
             </button>
             <div className="project-feature-copy">
-              <div className="project-feature-meta"><span>FULL STACK</span><span>FINAL YEAR PROJECT</span></div>
+              <div className="project-feature-meta"><span>{featured.category}</span><span>FEATURED PROJECT</span></div>
               <h3>{featured.title}</h3>
-              <p className="project-feature-tagline">Lead management, built for teams.</p>
+              <p className="project-feature-tagline">{featured.description}</p>
               <p>{featured.short}</p>
               <div className="project-card-stack">{featured.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
               <button type="button" className="project-explore" onClick={() => openProject(featured)}>Explore project <span>↗</span></button>
