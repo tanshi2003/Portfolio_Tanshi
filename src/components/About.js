@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    FaDownload, FaBuilding, FaCalendarAlt, FaArrowUpRightFromSquare,
+    FaDownload, FaBuilding, FaCalendarAlt, FaExternalLinkAlt,
     FaBolt, FaUsers, FaChartLine
 } from 'react-icons/fa';
 
@@ -58,7 +58,7 @@ export default function About() {
                             ))}
                         </div>
                         <a href={`${process.env.PUBLIC_URL}/resume.pdf`} className="about-redesign-cv" target="_blank" rel="noreferrer">
-                            <FaDownload /> Download CV <FaArrowUpRightFromSquare className="about-cv-arrow" />
+                            <FaDownload /> Download CV <FaExternalLinkAlt className="about-cv-arrow" />
                         </a>
                     </div>
                 </div>
