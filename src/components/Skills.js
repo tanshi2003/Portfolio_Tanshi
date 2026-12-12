@@ -45,9 +45,6 @@ export default function Skills({ onSelectTech }) {
             <p>A toolkit shaped by building real projects, experimenting with ideas, and learning by doing.</p>
           </div>
           <div className="skills-filter-bar" role="tablist" aria-label="Filter tech stack by category">
-            <button type="button" role="tab" aria-selected={activeGroup === 'All'} className={`skills-filter-btn ${activeGroup === 'All' ? 'active' : ''}`} onClick={() => setActiveGroup('All')}>
-              <span>All</span><small>{String(totalCount).padStart(2,'0')}</small>
-            </button>
             {groups.map((group) => (
               <button key={group.title} type="button" role="tab" aria-selected={activeGroup === group.title} className={`skills-filter-btn ${activeGroup === group.title ? 'active' : ''}`} onClick={() => setActiveGroup(group.title)}>
                 <span>{group.title}</span><small>{String(group.skills.length).padStart(2,'0')}</small>
