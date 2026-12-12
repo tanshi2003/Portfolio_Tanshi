@@ -3,7 +3,7 @@ import { HashLink as Link } from 'react-router-hash-link';
 import { FaBars, FaXmark } from 'react-icons/fa6';
 
 const links = [
-  ['Overview', 'home'],
+  ['Home', 'home'],
   ['About', 'about'],
   ['Services', 'services'],
   ['Stack', 'skills'],
