@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
-import { FaArrowUpRightFromSquare, FaBars, FaXmark } from 'react-icons/fa6';
+import { FaBars, FaXmark } from 'react-icons/fa6';
 
 const links = [
+  ['Overview', 'home'],
   ['About', 'about'],
   ['Services', 'services'],
   ['Stack', 'skills'],
@@ -16,25 +17,26 @@ export default function Navbar() {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const onScroll = () => setSticky(window.scrollY > 18);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    const sections = ['home', ...links.map(([, id]) => id)]
+    const sections = links.map(([, id]) => id)
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    if (!('IntersectionObserver' in window)) {
-      return () => window.removeEventListener('scroll', onScroll);
-    }
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: '-28% 0px -58% 0px', threshold: [0, .1, .25, .5] });
-    sections.forEach((section) => observer.observe(section));
+
+    const onScroll = () => {
+      setSticky(window.scrollY > 18);
+
+      const activationLine = window.innerHeight * 0.28;
+      const currentSection = [...sections].reverse()
+        .find((section) => section.getBoundingClientRect().top <= activationLine);
+      const isAtPageBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setActive(isAtPageBottom ? sections[sections.length - 1]?.id : currentSection?.id || 'home');
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
-      observer.disconnect();
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 
@@ -45,10 +47,10 @@ export default function Navbar() {
 
   return (
     <header className={`navbar navbar-centered ${isSticky ? 'sticky' : ''} ${isMenuActive ? 'menu-open' : ''}`}>
+      <Link className="logo navbar-logo" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); }} aria-label="Tanshi Khandelwal home">
+        <span className="logo-mark">T<span>.</span>K</span>
+      </Link>
       <nav className="nav-inner nav-centered-inner" aria-label="Main navigation">
-        <Link className="logo" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); }} aria-label="Tanshi Khandelwal home">
-          <span className="logo-mark">T<span>.</span>K</span>
-        </Link>
         <ul className={`menu menu-centered ${isMenuActive ? 'active' : ''}`}>
           {links.map(([label, id], index) => (
             <li key={id}>
@@ -57,9 +59,7 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
-          <li className="mobile-resume"><a href={`${process.env.PUBLIC_URL}/resume.pdf`} target="_blank" rel="noreferrer" onClick={() => setMenuActive(false)}>Resume <FaArrowUpRightFromSquare /></a></li>
         </ul>
-        <a className="nav-resume" href={`${process.env.PUBLIC_URL}/resume.pdf`} target="_blank" rel="noreferrer">Resume <FaArrowUpRightFromSquare /></a>
         <button type="button" className="menu-toggle" aria-label={isMenuActive ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isMenuActive} onClick={() => setMenuActive(!isMenuActive)}>
           {isMenuActive ? <FaXmark /> : <FaBars />}
         </button>

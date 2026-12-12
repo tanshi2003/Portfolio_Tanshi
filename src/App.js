@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
@@ -10,6 +10,8 @@ import Contact from './components/Contact';
 import './App.css';
 
 function App() {
+  const [selectedStackTech, setSelectedStackTech] = useState(null);
+
   useEffect(() => {
     const nodes = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -30,6 +32,14 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  const handleSelectStackTech = (tech) => {
+    setSelectedStackTech({ tech, nonce: Date.now() });
+    const projectsEl = document.getElementById('projects');
+    if (projectsEl) {
+      projectsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <Router>
       <div className="App">
@@ -38,8 +48,11 @@ function App() {
           <Home />
           <About />
           <Services />
-          <Skills />
-          <Projects />
+          <Skills onSelectTech={handleSelectStackTech} />
+          <Projects
+            selectedTech={selectedStackTech}
+            onClearTech={() => setSelectedStackTech(null)}
+          />
           <Contact />
         </main>
         <footer className="site-footer">

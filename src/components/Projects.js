@@ -155,20 +155,40 @@ const projects = [
   },
 ];
 
-const Projects = () => {
+const techAliases = {
+  express: ['express', 'express.js'],
+  'rest apis': ['rest api', 'rest apis'],
+};
+
+const projectMatchesTech = (project, techName) => {
+  const normalized = techName.trim().toLowerCase();
+  const targets = techAliases[normalized] || [normalized];
+  return project.stack.some((item) => targets.includes(item.trim().toLowerCase()));
+};
+
+const Projects = ({ selectedTech = null, onClearTech }) => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectDirection, setProjectDirection] = useState(1);
   const reduceMotion = useReducedMotion();
+  const activeTech = selectedTech?.tech || null;
   const featured = projects.find((project) => project.title === 'FrameCheck');
   const otherProjects = projects.filter((project) => project !== featured);
-  const filteredProjects = useMemo(
-    () =>
-      activeFilter === 'All'
-        ? projects
-        : projects.filter((project) => project.category === activeFilter),
-    [activeFilter],
-  );
+  const filteredProjects = useMemo(() => {
+    if (activeTech) {
+      return projects.filter((project) => projectMatchesTech(project, activeTech));
+    }
+    return activeFilter === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeFilter);
+  }, [activeFilter, activeTech]);
+
+  useEffect(() => {
+    if (selectedTech?.tech) {
+      setActiveFilter('All');
+      setSelectedProject(null);
+    }
+  }, [selectedTech]);
 
   const navigateProject = useCallback((direction) => {
     if (!selectedProject) return;
@@ -223,17 +243,39 @@ const Projects = () => {
       <div className="max-width projects-shell">
         <header className="projects-header">
           <div className="projects-heading-copy">
-            <span className="section-kicker">THE WORK / 2022—2026</span>
+            <span className="section-kicker">THE WORK</span>
             <h2 className="title">Selected projects</h2>
             <p className="projects-lead">A selection of applications, tools, and experiments I have built.</p>
           </div>
           <div className="project-filters" aria-label="Filter projects">
-            {filters.map((filter) => <button key={filter} type="button" className={`filter-btn ${activeFilter === filter ? 'active' : ''}`} onClick={() => setActiveFilter(filter)}>{filter}</button>)}
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={`filter-btn ${!activeTech && activeFilter === filter ? 'active' : ''}`}
+                onClick={() => {
+                  onClearTech?.();
+                  setActiveFilter(filter);
+                }}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
         </header>
 
+        {activeTech && (
+          <div className="projects-tech-banner" role="status">
+            <span>
+              SHOWING {String(filteredProjects.length).padStart(2, '0')} PROJECT{filteredProjects.length === 1 ? '' : 'S'} USING <strong>{activeTech}</strong>
+            </span>
+            <button type="button" className="projects-tech-clear" onClick={() => onClearTech?.()}>
+              Show all projects ×
+            </button>
+          </div>
+        )}
 
-        {activeFilter === 'All' && featured && (
+        {!activeTech && activeFilter === 'All' && featured && (
           <motion.article className="project-feature" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
             <button type="button" className="project-feature-image" onClick={() => openProject(featured)} aria-label={`Open ${featured.title} details`}>
               <img src={featured.image} alt={`${featured.title} preview`} loading="lazy" />
@@ -252,7 +294,7 @@ const Projects = () => {
 
         <div className="projects-grid" aria-label="Project gallery">
           <AnimatePresence mode="popLayout">
-            {(activeFilter === 'All' ? otherProjects : filteredProjects).map(projectCard)}
+            {(!activeTech && activeFilter === 'All' ? otherProjects : filteredProjects).map(projectCard)}
           </AnimatePresence>
         </div>
       </div>
