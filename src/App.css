@@ -1559,3 +1559,58 @@ section[id] { scroll-margin-top:105px; }
  .menu-centered { left:0; right:0; }
  .skills-category-shell { width:calc(100% - 28px); }
 }
+
+
+/* Keep the brand and mobile menu control inside the same glass navbar */
+.navbar-centered > .nav-centered-inner { position:relative; }
+.navbar-centered > .nav-centered-inner > .navbar-logo {
+  position:relative;
+  inset:auto;
+  z-index:2;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  margin:0 8px 0 2px;
+  pointer-events:auto;
+}
+.navbar-centered > .nav-centered-inner > .navbar-logo .logo-mark { font-size:20px; }
+.navbar-centered > .nav-centered-inner > .menu-centered { flex:0 1 auto; }
+.navbar-centered > .nav-centered-inner > .menu-toggle { margin-left:auto; flex:0 0 auto; }
+@media(max-width:700px) {
+  .navbar-centered { padding:0 12px; }
+  .navbar-centered > .nav-centered-inner,
+  .navbar-centered.sticky > .nav-centered-inner {
+    width:100%;
+    max-width:520px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:7px 14px;
+    min-height:56px;
+  }
+  .navbar-centered > .nav-centered-inner > .navbar-logo {
+    position:relative;
+    top:auto;
+    left:auto;
+    margin:0;
+    flex:0 0 auto;
+  }
+  .navbar-centered > .nav-centered-inner > .navbar-logo .logo-mark { font-size:20px; }
+  .navbar-centered > .nav-centered-inner > .menu-centered {
+    position:absolute;
+    top:calc(100% + 9px);
+    left:0;
+    right:0;
+    width:100%;
+    margin:0;
+  }
+  .navbar-centered > .nav-centered-inner > .menu-toggle {
+    display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    margin-left:auto;
+    flex:0 0 38px;
+  }
+}
