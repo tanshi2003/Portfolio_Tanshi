@@ -1,12 +1,7 @@
 import React from 'react';
 import {
-    FaDownload,
-    FaBriefcase,
-    FaBuilding,
-    FaCalendarAlt,
-    FaBolt,
-    FaUsers,
-    FaChartLine,
+    FaDownload, FaBuilding, FaCalendarAlt, FaArrowUpRightFromSquare,
+    FaBolt, FaUsers, FaChartLine
 } from 'react-icons/fa';
 
 const highlights = [
@@ -17,6 +12,7 @@ const highlights = [
 
 const experiences = [
     {
+        number: '01',
         role: 'Software Development & Automation',
         company: 'QualityAI (formerly Qualitest)',
         client: 'Client: Google',
@@ -29,6 +25,7 @@ const experiences = [
         ],
     },
     {
+        number: '02',
         role: 'Full Stack Developer Intern',
         company: 'Pedestal Techno World Pvt. Ltd.',
         duration: 'Jan 2025 – Jun 2025',
@@ -41,67 +38,55 @@ const experiences = [
     },
 ];
 
-const About = () => {
+export default function About() {
     return (
-        <section className="about" id="about">
-            <div className="max-width">
-                <h2 className="title">About me</h2>
+        <section className="about about-redesign" id="about">
+            <div className="max-width about-redesign-shell">
+                <div className="about-redesign-heading">
+                    <span className="about-redesign-kicker">A LITTLE ABOUT ME <i /></span>
+                    <h2 className="about-redesign-title">Curiosity first.<br /><em>Engineering</em> always.</h2>
+                    <p className="about-redesign-index">PROFILE / 01</p>
+                </div>
 
-                <div className="about-grid">
-                    <div className="about-summary">
-                        <h3 className="about-summary-heading">Summary</h3>
-                        <p>
-                            Software Engineer specializing in AI-driven systems, web development, and workflow automation. Experienced in building scalable applications, developing automation using Google Apps Script, and supporting Large Language Model (LLM) evaluation while working on Google projects at QualityAI.
-                             </p>
-                        <div className="about-pills">
+                <div className="about-redesign-intro">
+                    <div className="about-intro-label"><span>01</span> THE SHORT VERSION</div>
+                    <div className="about-intro-copy">
+                        <p>I'm a Software Engineer working across <strong>AI-driven systems, web development, and workflow automation.</strong> I enjoy turning complex processes into useful products, building clean interfaces, and finding smarter ways to get work done.</p>
+                        <div className="about-redesign-highlights">
                             {highlights.map((item) => (
-                                <span className="about-pill" key={item.label}>
-                                    {item.icon}
-                                    {item.label}
-                                </span>
+                                <span className="about-redesign-highlight" key={item.label}>{item.icon}{item.label}</span>
                             ))}
                         </div>
-                        <a href={`${process.env.PUBLIC_URL}/resume.pdf`} className="about-cv-btn" target="_blank" rel="noreferrer">
-                            <FaDownload />
-                            Download CV
+                        <a href={`${process.env.PUBLIC_URL}/resume.pdf`} className="about-redesign-cv" target="_blank" rel="noreferrer">
+                            <FaDownload /> Download CV <FaArrowUpRightFromSquare className="about-cv-arrow" />
                         </a>
                     </div>
+                </div>
 
-                    <div className="about-experience">
-                        <h3 className="about-exp-heading">Professional Experience</h3>
-                        <div className="exp-list">
-                            {experiences.map((exp) => (
-                                <article className="exp-card" key={`${exp.role}-${exp.company}`}>
-                                    <div className="exp-card-top">
-                                        <div className="exp-icon">
-                                            <FaBriefcase />
+                <div className="about-redesign-experience">
+                    <div className="about-experience-heading">
+                        <span className="about-intro-label"><span>02</span> WHERE I'VE WORKED</span>
+                        <h3>Experience<span>.</span></h3>
+                    </div>
+                    <div className="about-redesign-timeline">
+                        {experiences.map((exp) => (
+                            <article className="about-timeline-entry" key={exp.number}>
+                                <div className="about-timeline-number">{exp.number}</div>
+                                <div className="about-timeline-main">
+                                    <div className="about-timeline-top">
+                                        <div>
+                                            <h4>{exp.role}</h4>
+                                            <p className="about-timeline-company"><FaBuilding /> {exp.company}{exp.client ? ` · ${exp.client}` : ''}</p>
                                         </div>
-                                        <div className="exp-heading-text">
-                                            <h4 className="exp-role">{exp.role}</h4>
-                                            <p className="exp-company">
-                                                <FaBuilding />
-                                                {exp.company}
-                                                {exp.client ? ` · ${exp.client}` : ''}
-                                            </p>
-                                        </div>
-                                        <span className="exp-duration">
-                                            <FaCalendarAlt />
-                                            {exp.duration}
-                                        </span>
+                                        <span className="about-timeline-date"><FaCalendarAlt /> {exp.duration}</span>
                                     </div>
-                                    <ul className="exp-points">
-                                        {exp.points.map((point) => (
-                                            <li key={point}>{point}</li>
-                                        ))}
-                                    </ul>
-                                </article>
-                            ))}
-                        </div>
+                                    <ul>{exp.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                                </div>
+                            </article>
+                        ))}
                     </div>
                 </div>
             </div>
         </section>
     );
-};
-
-export default About;
+}
