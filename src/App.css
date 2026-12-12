@@ -860,3 +860,143 @@ body.menu-open { overflow: hidden; }
   .portrait-card,.portrait-chip,.portrait-halo { animation:none !important; }
   .portrait-card { transition:none !important; }
 }
+
+
+/* ===== Agyntra-inspired floating navigation + feature-led About ===== */
+.navbar {
+  top: 16px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: min(1160px, calc(100% - 56px)) !important;
+  height: 58px !important;
+  transform: translateX(-50%);
+  border: 1px solid rgba(26,34,27,.08) !important;
+  border-radius: 999px !important;
+  background: rgba(250,251,248,.91) !important;
+  box-shadow: 0 8px 30px rgba(20,29,21,.08), inset 0 1px rgba(255,255,255,.9);
+  backdrop-filter: blur(22px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+}
+.navbar.sticky {
+  height: 56px !important;
+  background: rgba(250,251,248,.97) !important;
+  border-color: rgba(26,34,27,.12) !important;
+  box-shadow: 0 10px 32px rgba(20,29,21,.1);
+}
+.nav-inner { width: calc(100% - 30px) !important; }
+.logo { min-width: auto !important; gap: 10px; }
+.logo-mark { color:#151a16 !important; font-size:23px !important; }
+.logo-caption { color:#7d877e !important; border-color:rgba(31,43,32,.16) !important; }
+.menu { gap:clamp(16px,2.2vw,30px) !important; }
+.menu li a { color:#59635a !important; font-size:11px !important; font-weight:600 !important; }
+.menu li a:hover,.menu li a.active { color:#151a16 !important; }
+.nav-resume {
+  display:inline-flex !important; align-items:center; gap:8px;
+  padding:10px 17px !important; border:1px solid #111 !important;
+  border-radius:999px !important; background:#111 !important; color:#fff !important;
+  font-size:10px !important; font-weight:650 !important;
+}
+.nav-resume:hover { color:#b6f36b !important; border-color:#111 !important; transform:translateY(-1px); }
+.nav-resume svg { font-size:9px; }
+.menu-toggle { color:#171d18 !important; }
+@media(max-width:760px) {
+  .navbar { top:10px !important; width:calc(100% - 24px) !important; height:56px !important; }
+  .navbar.sticky { height:54px !important; }
+  .nav-inner { width:calc(100% - 22px) !important; }
+  .nav-resume { display:none !important; }
+  .menu-toggle { display:inline-grid !important; }
+  .menu {
+    top:64px !important; left:0 !important; right:0 !important;
+    width:100%; padding:12px 20px 18px !important;
+    border:1px solid rgba(26,34,27,.1) !important; border-radius:18px !important;
+    background:rgba(250,251,248,.98) !important; box-shadow:0 18px 45px rgba(15,25,17,.14);
+  }
+  .navbar.sticky .menu { top:62px !important; }
+  .menu li { border-color:rgba(26,34,27,.09) !important; }
+  .menu li a { color:#39443a !important; }
+  .mobile-resume a { color:#526e37 !important; }
+}
+
+/* About now follows the reference site's feature section rhythm */
+.about {
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(182,243,107,.12),transparent 34%),
+    radial-gradient(ellipse at 88% 38%,rgba(224,191,173,.22),transparent 38%),
+    #f5f5f1 !important;
+  color:#172019;
+}
+.about > .max-width { width:min(1160px,calc(100% - 64px)); }
+.about .title { text-align:center !important; margin:0 auto 15px !important; font-size:clamp(36px,4.4vw,54px); }
+.about .title::before { content:'ABOUT / THE PERSON BEHIND THE BUILDS'; display:block; margin-bottom:17px; color:#788477; font:9px 'DM Mono',monospace; letter-spacing:.18em; }
+.about-grid {
+  grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+  gap:16px !important; align-items:stretch !important; margin-top:38px !important;
+}
+.about-summary {
+  grid-column:span 12; position:relative !important; top:auto !important;
+  display:grid; grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);
+  align-items:center; gap:25px; padding:30px 32px !important;
+  border:1px solid #e5e7e0 !important; border-radius:20px !important;
+  background:rgba(255,255,255,.84) !important;
+  box-shadow:0 12px 38px rgba(30,40,29,.045) !important;
+}
+.about-summary::after { display:none !important; }
+.about-summary-heading { font-size:23px !important; margin-bottom:10px !important; }
+.about-summary p { max-width:690px; margin-bottom:0 !important; font-size:13px !important; line-height:1.9 !important; }
+.about-pills { margin:0 0 16px !important; gap:8px !important; }
+.about-pill {
+  padding:8px 11px !important; border:1px solid #e4e8df !important;
+  border-radius:999px !important; background:#f7f9f4 !important;
+  color:#4e5b4c !important; font-size:10px !important;
+}
+.about-cv-btn {
+  border:0 !important; border-radius:999px !important; padding:12px 17px !important;
+  background:#151a16 !important; color:#fff !important; font-size:11px !important;
+}
+.about-experience { grid-column:span 12; margin-top:12px !important; }
+.about-exp-heading { margin:0 0 17px !important; font-size:22px !important; }
+.exp-list { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important; }
+.exp-card {
+  min-width:0; padding:24px 22px !important; border:1px solid #e6e8e1 !important;
+  border-radius:18px !important; background:rgba(255,255,255,.88) !important;
+  box-shadow:0 12px 34px rgba(30,40,29,.045) !important;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease !important;
+}
+.exp-card:hover {
+  transform:translateY(-5px) !important; border-color:#cbd8be !important;
+  box-shadow:0 18px 42px rgba(30,40,29,.09) !important;
+}
+.exp-card-top { flex-wrap:wrap !important; gap:12px !important; }
+.exp-icon {
+  width:40px !important; height:40px !important; flex-basis:40px !important;
+  border:0 !important; border-radius:12px !important; background:#eef4e8 !important;
+  color:#607d45 !important;
+}
+.exp-role { font-size:16px !important; line-height:1.4; }
+.exp-company { font-size:11px !important; }
+.exp-duration {
+  width:auto !important; margin:2px 0 0 52px !important;
+  padding:6px 10px !important; border:1px solid #e7eadf !important;
+  border-radius:999px !important; background:#f7f8f3 !important;
+  color:#64715e !important; font-size:9px !important;
+}
+.exp-points { gap:10px !important; }
+.exp-points li { font-size:11px !important; line-height:1.8 !important; }
+.exp-points li::before { width:5px !important; height:5px !important; top:8px !important; border-radius:50% !important; background:#8ca878 !important; }
+@media(max-width:850px) {
+  .about-summary { grid-template-columns:1fr !important; }
+  .about-summary-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .exp-list { grid-template-columns:1fr !important; }
+}
+@media(max-width:600px) {
+  .about > .max-width { width:calc(100% - 32px); }
+  .about-grid { margin-top:26px !important; gap:12px !important; }
+  .about-summary { padding:23px 20px !important; border-radius:16px !important; }
+  .about-summary-heading { font-size:21px !important; }
+  .about-pills { margin-top:17px !important; }
+  .about-experience { margin-top:8px !important; }
+  .about-exp-heading { font-size:20px !important; }
+  .exp-card { padding:20px 17px !important; border-radius:16px !important; }
+  .exp-card-top { flex-wrap:wrap !important; }
+  .exp-duration { margin-left:52px !important; }
+}
