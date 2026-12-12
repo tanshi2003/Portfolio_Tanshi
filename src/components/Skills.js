@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
  FaReact, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaPython,
- FaBrain, FaRobot, FaGitAlt, FaTerminal, FaNetworkWired, FaChartLine, FaCode
+ FaBrain, FaRobot, FaGitAlt, FaTerminal, FaNetworkWired, FaChartLine, FaCode, FaDatabase, FaProjectDiagram
 } from 'react-icons/fa';
 import {
  SiNextdotjs, SiDjango, SiCplusplus, SiScikitlearn, SiGithub, SiMysql,
@@ -11,9 +11,9 @@ import {
 
 const groups = [
  { title:'Frontend', code:'01',note:'Interfaces & experience',skills:[['React',<FaReact/>],['Next.js',<SiNextdotjs/>],['HTML5',<FaHtml5/>],['CSS3',<FaCss3Alt/>],['JavaScript',<FaJsSquare/>],['Tailwind CSS',<SiTailwindcss/>]]},
- { title:'Backend', code:'02',note:'Services & data',skills:[['Node.js',<FaNodeJs/>],['Express',<SiExpress/>],['Python',<FaPython/>],['Django',<SiDjango/>],['FastAPI',<SiFastapi/>],['MySQL',<SiMysql/>],['REST APIs',<FaNetworkWired/>]]},
+ { title:'Backend', code:'02',note:'Services & data',skills:[['Node.js',<FaNodeJs/>],['Express',<SiExpress/>],['Python',<FaPython/>],['Django',<SiDjango/>],['FastAPI',<SiFastapi/>],['MySQL',<SiMysql/>],['PostgreSQL',<FaDatabase/>],['Supabase',<FaDatabase/>],['Redis',<FaDatabase/>],['REST APIs',<FaNetworkWired/>]]},
  { title:'Programming Languages', code:'03',note:'Core foundations',skills:[['C',<FaCode/>],['C++',<SiCplusplus/>],['Python',<FaPython/>],['JavaScript',<FaJsSquare/>]]},
- { title:'AI, Data & Tools', code:'04',note:'Intelligence & workflow',skills:[['spaCy',<FaBrain/>],['NLTK',<FaBrain/>],['scikit-learn',<SiScikitlearn/>],['Gemini API',<FaRobot/>],['LLM Evaluation',<FaBrain/>],['Streamlit',<SiStreamlit/>],['Power BI',<FaChartLine/>],['Git',<FaGitAlt/>],['GitHub',<SiGithub/>],['CI/CD',<FaNetworkWired/>],['VS Code',<FaTerminal/>],['FFmpeg',<FaCode/>]]}
+ { title:'AI, Data & Tools', code:'04',note:'Intelligence & workflow',skills:[['spaCy',<FaBrain/>],['NLTK',<FaBrain/>],['scikit-learn',<SiScikitlearn/>],['Gemini API',<FaRobot/>],['RAG',<FaBrain/>],['LangChain',<FaProjectDiagram/>],['LangGraph',<FaProjectDiagram/>],['LLM Evaluation',<FaBrain/>],['Streamlit',<SiStreamlit/>],['Power BI',<FaChartLine/>],['Git',<FaGitAlt/>],['GitHub',<SiGithub/>],['CI/CD',<FaNetworkWired/>],['VS Code',<FaTerminal/>],['FFmpeg',<FaCode/>]]}
 ];
 
 export default function Skills() {
