@@ -47,10 +47,10 @@ export default function Navbar() {
 
   return (
     <header className={`navbar navbar-centered ${isSticky ? 'sticky' : ''} ${isMenuActive ? 'menu-open' : ''}`}>
-      <Link className="logo navbar-logo" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); }} aria-label="Tanshi Khandelwal home">
-        <span className="logo-mark">T<span>.</span>K</span>
-      </Link>
       <nav className="nav-inner nav-centered-inner" aria-label="Main navigation">
+        <Link className="logo navbar-logo" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); }} aria-label="Tanshi Khandelwal home">
+          <span className="logo-mark">T<span>.</span>K</span>
+        </Link>
         <ul className={`menu menu-centered ${isMenuActive ? 'active' : ''}`}>
           {links.map(([label, id], index) => (
             <li key={id}>
