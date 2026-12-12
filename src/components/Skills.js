@@ -32,7 +32,6 @@ const groups = [
 export default function Skills({ onSelectTech }) {
   const reduceMotion = useReducedMotion();
   const [activeGroup, setActiveGroup] = useState('All');
-  const totalCount = useMemo(() => groups.reduce((sum, group) => sum + group.skills.length, 0), []);
   const visibleGroups = useMemo(() => activeGroup === 'All' ? groups : groups.filter((group) => group.title === activeGroup), [activeGroup]);
 
   return (
