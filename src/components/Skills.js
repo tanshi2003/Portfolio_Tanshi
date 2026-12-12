@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
- FaReact, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaServer, FaPython,
+ FaReact, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaPython,
  FaBrain, FaRobot, FaGitAlt, FaTerminal, FaNetworkWired, FaChartLine, FaCode
 } from 'react-icons/fa';
 import {
