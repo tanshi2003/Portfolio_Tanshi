@@ -124,8 +124,8 @@ const projects = [
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Minimax AI', 'Local Storage'],
     github: 'https://github.com/tanshi2003/Tic-tac-toe',
     demo: 'https://tanshi2003.github.io/Tic-tac-toe/',
-    overview: 'A responsive Tic Tac Toe game with three AI difficulty levels, local multiplayer, custom player names, and a saved scoreboard.',
-    contribution: 'Implemented game logic, Minimax-based AI, win detection, responsive controls, and persistent match scores.',
+    overview: 'A responsive browser-based Tic Tac Toe game with Easy, Smart, and Unbeatable AI difficulty levels, local multiplayer, custom player names, and a saved scoreboard. Its current live version runs game logic in JavaScript.',
+    contribution: 'Implemented JavaScript game logic, Minimax-based AI, win detection, responsive controls, and persistent match scores. C++ backend migration is planned but is not yet present in the main branch.',
   },
   {
     number: '09',
@@ -147,11 +147,11 @@ const projects = [
     short: 'A browser game with solo AI play, local multiplayer, and score tracking.',
     description: 'A responsive game with computer and same-device multiplayer modes.',
     image: `${process.env.PUBLIC_URL}/images/rps.png`,
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Python', 'Flask', 'REST API'],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'C++17', 'Crow', 'CMake', 'REST API'],
     github: 'https://github.com/tanshi2003/Rock-Paper-Scisssors',
     demo: 'https://tanshi2003.github.io/Rock-Paper-Scisssors/',
-    overview: 'A browser-based game with computer and two-player modes, custom names, round results, score tracking, and optional Flask API support.',
-    contribution: 'Implemented computer moves, multiplayer turns, winner detection, scoring, sound and keyboard controls, plus the optional Flask API.',
+    overview: 'A browser-based game with computer and local two-player modes, custom names, round results, score tracking, and a separate C++17/Crow REST API foundation. The live browser game is not yet connected to that API.',
+    contribution: 'Built the browser game experience, multiplayer turns, winner detection, scoring, sound and keyboard controls. Added the C++17/Crow API foundation for server-side computer moves; frontend integration remains a follow-up.',
   },
 ];
 
