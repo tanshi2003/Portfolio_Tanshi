@@ -87,7 +87,7 @@ const projects = [
     ],
     github: 'https://github.com/tanshi2003/Restaurant-website',
     demo: 'https://tanshi2003.github.io/Restaurant-website/',
-    overview: 'A responsive multi-cuisine restaurant platform featuring a searchable menu, dietary filters, customer sign-up and sign-in, saved delivery details, a persistent shopping bag, checkout UI, and order history. Olive is a Gemini-powered AI ordering agent that retrieves relevant dishes, handles typo-tolerant menu requests, recommends items, and can add, update, or remove products in the bag. The catalogue contains 1,089 records, with 431 currently visible after an image-quality audit.',
+    overview: 'A multi-cuisine restaurant platform with searchable menus, dietary filters, customer accounts, saved delivery details, and order history. Olive, its Gemini-powered AI agent, recommends dishes and manages the shopping bag.',
     contribution: 'Built the vanilla HTML, CSS, and JavaScript storefront and customer flows. Integrated Supabase Auth and PostgreSQL for accounts and order data, plus Vercel serverless APIs for secure order handling and Gemini function calling. Added menu retrieval, validated cart actions, dietary filtering, and responsive UI. Online payment is a visual-only selector; no payment gateway or transaction processing is connected.',
   },
   {
