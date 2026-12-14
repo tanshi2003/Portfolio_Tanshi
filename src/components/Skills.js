@@ -10,7 +10,7 @@ import {
 } from 'react-icons/si';
 
 const projectLinkedTechs = {
-  React: 1, HTML5: 4, CSS3: 4, JavaScript: 5, 'Node.js': 2, Express: 2,
+  React: 1, HTML5: 4, CSS3: 4, JavaScript: 5, 'Node.js': 2, Express: 2, 'C++': 1,
   Python: 6, Django: 2, FastAPI: 1, MySQL: 3, 'REST APIs': 1, 'Gemini API': 1, FFmpeg: 1,
 };
 
