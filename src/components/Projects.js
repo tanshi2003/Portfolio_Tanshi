@@ -156,6 +156,8 @@ const projects = [
 ];
 
 const techAliases = {
+  'c++': ['c++', 'c++17'],
+  'c++17': ['c++17'],
   express: ['express', 'express.js'],
   'rest apis': ['rest api', 'rest apis'],
 };
