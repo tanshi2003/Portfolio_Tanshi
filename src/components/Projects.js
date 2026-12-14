@@ -110,7 +110,7 @@ const projects = [
     short: 'A management dashboard for bookings, rooms, and hotel operations.',
     description: 'A Django application for managing hotel bookings, staff, and rooms.',
     image: `${process.env.PUBLIC_URL}/images/work-7.png`,
-    stack: ['Django', 'Python', 'Database', 'Bookings'],
+    stack: ['Python', 'Django', 'HTML', 'CSS', 'JavaScript', 'Bootstrap', 'SQLite'],
     github: 'https://github.com/tanshi2003/Hotel-Management-System',
     demo: 'https://tanshi2003.github.io/Hotel-Management-System/',
     overview: 'A hotel operations app for coordinating rooms, bookings, and day-to-day management.',
