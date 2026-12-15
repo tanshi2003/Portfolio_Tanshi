@@ -14,8 +14,8 @@ const profileFacts = [
 ];
 
 const stats = [
-  { value: '10', label: 'Projects built' },
-  { value: '02', label: 'Professional roles' },
+  { value: '10', label: 'Projects showcased' },
+  { value: '02', label: 'Work experiences' },
   { value: '03', label: 'Core focus areas' },
 ];
 
