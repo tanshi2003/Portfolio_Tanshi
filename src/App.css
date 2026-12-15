@@ -2098,9 +2098,16 @@ section[id] { scroll-margin-top:105px; }
 
 
 /* Interactive icon-board stack, inspired by the supplied component specimen */
-.skills-icon-board .skills-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.skills-icon-board .skills-board { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-template-areas:'frontend frontend frontend frontend frontend backend backend backend backend backend backend backend' 'languages languages languages languages ai ai ai ai ai ai ai ai'; align-items:start; gap:18px; }
 .skills-icon-card { padding:24px; border-radius:12px; background:linear-gradient(145deg,rgba(21,28,23,.96),rgba(12,16,13,.94)); }
 .skills-icon-card:hover { transform:translateY(-2px); }
+.skills-icon-card:nth-child(1) { grid-area:frontend; }
+.skills-icon-card:nth-child(2) { grid-area:backend; }
+.skills-icon-card:nth-child(3) { grid-area:languages; }
+.skills-icon-card:nth-child(4) { grid-area:ai; }
+.skills-icon-card:nth-child(2) .skills-icon-tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.skills-icon-card:nth-child(3) .skills-icon-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.skills-icon-card:nth-child(4) .skills-icon-tiles { grid-template-columns:repeat(5,minmax(0,1fr)); }
 .skills-icon-card .skills-card-meta { padding-bottom:16px; border-bottom:1px solid rgba(226,235,230,.1); }
 .skills-icon-card .skills-card-meta h3 { font-size:21px; }
 .skills-icon-tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
