@@ -44,7 +44,7 @@ export default function PortfolioAssistant() {
   };
 
   return <div className="portfolio-assistant">
-    {open&&<section className="portfolio-chat-panel" role="dialog" aria-label="Tanshi's AI portfolio assistant">
+    {open&&<section className={`portfolio-chat-panel ${messages.length===1&&!busy?"is-fresh":"has-conversation"}`} role="dialog" aria-label="Tanshi's AI portfolio assistant">
       <header className="portfolio-chat-header">
         <div className="portfolio-chat-avatar"><FaRobot/></div>
         <div><strong>Portfolio assistant</strong><span><i/> AI-powered · Multilingual</span></div>
