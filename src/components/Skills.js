@@ -29,13 +29,18 @@ const groups = [
   ]},
 ];
 
+const filters = ['All', ...groups.map((group) => group.title)];
+
 export default function Skills({ onSelectTech }) {
   const reduceMotion = useReducedMotion();
   const [activeGroup, setActiveGroup] = useState('All');
-  const visibleGroups = useMemo(() => activeGroup === 'All' ? groups : groups.filter((group) => group.title === activeGroup), [activeGroup]);
+  const visibleGroups = useMemo(
+    () => (activeGroup === 'All' ? groups : groups.filter((group) => group.title === activeGroup)),
+    [activeGroup]
+  );
 
   return (
-    <section className="skills" id="skills">
+    <section className="skills skills-v2" id="skills">
       <div className="skills-shell">
         <div className="skills-heading">
           <div className="skills-heading-copy">
@@ -44,38 +49,69 @@ export default function Skills({ onSelectTech }) {
             <p>From interface engineering to AI workflows, these are the tools I use to turn concepts into working products.</p>
           </div>
           <div className="skills-filter-bar" role="tablist" aria-label="Filter tech stack by category">
-            {groups.map((group) => (
-              <button key={group.title} type="button" role="tab" aria-selected={activeGroup === group.title} className={`skills-filter-btn ${activeGroup === group.title ? 'active' : ''}`} onClick={() => setActiveGroup(group.title)}>
-                <span>{group.title}</span><small>{String(group.skills.length).padStart(2,'0')}</small>
-              </button>
-            ))}
+            {filters.map((filter) => {
+              const count = filter === 'All'
+                ? groups.reduce((sum, group) => sum + group.skills.length, 0)
+                : groups.find((group) => group.title === filter)?.skills.length || 0;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeGroup === filter}
+                  className={`skills-filter-btn ${activeGroup === filter ? 'active' : ''}`}
+                  onClick={() => setActiveGroup(filter)}
+                >
+                  <span>{filter}</span>
+                  <small>{String(count).padStart(2, '0')}</small>
+                </button>
+              );
+            })}
           </div>
         </div>
-        <div className="skills-rows">
+
+        <div className={`skills-board ${activeGroup === 'All' ? 'is-all' : 'is-filtered'}`}>
           <AnimatePresence mode="popLayout">
             {visibleGroups.map((group) => (
-              <motion.article layout={!reduceMotion} className="skills-row" key={group.title}
-                initial={reduceMotion ? false : {opacity:0,y:12}} animate={{opacity:1,y:0}}
-                exit={reduceMotion ? undefined : {opacity:0,y:-8}}
-                transition={{duration:reduceMotion ? 0 : .26}}>
-                <div className="skills-row-meta">
-                  <div className="skills-row-top">
-                    <span className="skills-row-code">{group.code}</span><span className="skills-row-icon" aria-hidden="true">{group.icon}</span>
-                    <span className="skills-row-count">{String(group.skills.length).padStart(2,'0')}</span>
+              <motion.article
+                layout={!reduceMotion}
+                className="skills-card"
+                key={group.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: reduceMotion ? 0 : 0.26 }}
+              >
+                <div className="skills-card-meta">
+                  <div className="skills-card-top">
+                    <span className="skills-row-code">{group.code}</span>
+                    <span className="skills-row-icon" aria-hidden="true">{group.icon}</span>
+                    <span className="skills-row-count">{String(group.skills.length).padStart(2, '0')}</span>
                   </div>
-                  <h3>{group.title}</h3><p>{group.subtitle}</p>
+                  <h3>{group.title}</h3>
+                  <p>{group.subtitle}</p>
                 </div>
-                <div className="skills-pill-list">
-                  {group.skills.map(([name,icon]) => {
+                <div className="skills-chip-list">
+                  {group.skills.map(([name, icon]) => {
                     const projectCount = projectLinkedTechs[name];
                     return projectCount ? (
-                      <button type="button" className="skills-pill is-linked" key={name} onClick={() => onSelectTech?.(name)}
+                      <button
+                        type="button"
+                        className="skills-chip is-linked"
+                        key={name}
+                        onClick={() => onSelectTech?.(name)}
                         title={`View ${projectCount} project${projectCount === 1 ? '' : 's'} using ${name}`}
-                        aria-label={`View ${projectCount} project${projectCount === 1 ? '' : 's'} using ${name}`}>
-                        <span className="skills-pill-icon" aria-hidden="true">{icon}</span><span className="skills-pill-name">{name}</span><span className="skills-pill-arrow" aria-hidden="true">↗</span>
+                        aria-label={`View ${projectCount} project${projectCount === 1 ? '' : 's'} using ${name}`}
+                      >
+                        <span className="skills-chip-icon" aria-hidden="true">{icon}</span>
+                        <span className="skills-chip-name">{name}</span>
+                        <span className="skills-chip-count">{projectCount}</span>
                       </button>
                     ) : (
-                      <div className="skills-pill" key={name}><span className="skills-pill-icon" aria-hidden="true">{icon}</span><span className="skills-pill-name">{name}</span></div>
+                      <div className="skills-chip" key={name}>
+                        <span className="skills-chip-icon" aria-hidden="true">{icon}</span>
+                        <span className="skills-chip-name">{name}</span>
+                      </div>
                     );
                   })}
                 </div>
@@ -83,7 +119,10 @@ export default function Skills({ onSelectTech }) {
             ))}
           </AnimatePresence>
         </div>
-        <div className="skills-bottom-note"><span>A PRACTICAL TOOLKIT FOR BUILDING AND SHIPPING</span><span className="skills-bottom-hint">SELECTED TECHNOLOGIES LINK TO PROJECTS</span></div>
+        <div className="skills-bottom-note">
+          <span>A PRACTICAL TOOLKIT FOR BUILDING AND SHIPPING</span>
+          <span className="skills-bottom-hint">NUMBERS ON CHIPS LINK TO PROJECTS</span>
+        </div>
       </div>
     </section>
   );
