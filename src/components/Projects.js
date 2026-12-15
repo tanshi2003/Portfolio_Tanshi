@@ -225,6 +225,22 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
   }, [selectedProject, navigateProject]);
 
 
+  useEffect(() => {
+    const handleAssistantProjectOpen = (event) => {
+      const slug = event.detail?.slug;
+      if (!slug) return;
+      const project = projects.find((item) =>
+        item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === slug
+      );
+      if (project) {
+        setProjectDirection(1);
+        setSelectedProject(project);
+      }
+    };
+    window.addEventListener('portfolio:open-project', handleAssistantProjectOpen);
+    return () => window.removeEventListener('portfolio:open-project', handleAssistantProjectOpen);
+  }, []);
+
   const openProject = (project) => { setProjectDirection(1); setSelectedProject(project); };
   const projectCard = (project, index) => (
     <motion.article
