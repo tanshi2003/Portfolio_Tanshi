@@ -11,9 +11,9 @@ import {
 } from 'react-icons/fa';
 
 const highlights = [
-  { icon: <FaBolt />, label: 'Quick to learn' },
-  { icon: <FaUsers />, label: 'Team contributor' },
-  { icon: <FaChartLine />, label: 'Growth focused' },
+  { icon: <FaBolt />, label: 'Product builder' },
+  { icon: <FaUsers />, label: 'End-to-end ownership' },
+  { icon: <FaChartLine />, label: 'Always learning' },
 ];
 
 const experiences = [
@@ -72,11 +72,11 @@ const About = () => {
           >
             <div className="about-summary-status">
               <span className="about-status-dot" aria-hidden="true" />
-              <span>SOFTWARE ENGINEER · GOOGLE PROJECT</span>
+              <span>SOFTWARE ENGINEER / PRODUCT & AUTOMATION</span>
             </div>
-            <h3 className="about-summary-heading">Summary</h3>
+            <h3 className="about-summary-heading">Engineering with intent</h3>
             <p>
-              Software Engineer specializing in AI-driven systems, web development, and workflow automation. Experienced in building scalable applications, developing automation using Google Apps Script, and supporting Large Language Model (LLM) evaluation while working on Google projects at QualityAI.
+              I'm a software engineer working across full-stack development, AI-driven systems, and workflow automation. I enjoy turning ideas into useful products, building reliable interfaces, and improving the systems behind them. My work spans product development, Google project workflows, and LLM evaluation at QualityAI.
             </p>
             <div className="about-pills">
               {highlights.map((item) => (
