@@ -28,8 +28,8 @@ const projects = [
     ],
     github: 'https://github.com/tanshi2003/Restaurant-website',
     demo: 'https://tanshi2003.github.io/Restaurant-website/',
-    overview: 'A multi-cuisine restaurant platform with searchable menus, dietary filters, customer accounts, saved delivery details, and order history. Olive, its Gemini-powered AI agent, recommends dishes and manages the shopping bag.',
-    contribution: 'Built the responsive website and Expo / React Native mobile app. Integrated Supabase Auth and PostgreSQL for accounts and order data, plus Supabase Edge Functions for secure order handling and Gemini-powered food guidance. Added menu retrieval, validated cart actions, dietary filtering, and responsive UI. Online payment is a visual-only selector; no payment gateway or transaction processing is connected.',
+    overview: 'A multi-cuisine restaurant platform with searchable menus, dietary filters, customer accounts, and order history. Olive, its Gemini-powered AI guide, recommends dishes and helps manage the cart.',
+    contribution: 'Built the responsive website and Expo / React Native app, integrating Supabase Auth, PostgreSQL, and Edge Functions. Added menu search, dietary filters, validated cart actions, and Olive’s Gemini-powered food guidance. Payment is a visual selector only, with no live gateway connected.',
   },
   {
     number: '02',
