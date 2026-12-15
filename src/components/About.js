@@ -42,7 +42,15 @@ export default function About() {
           <p className="about-v2-heading-note">I like building things that solve real problems, feel effortless to use, and work beautifully behind the scenes.</p>
         </header>
         <div className="about-v2-intro">
-          <div className="about-v2-intro-label"><span className="about-v2-index">01 / PROFILE</span><span className="about-v2-rule" /></div>
+          <aside className="about-v2-profile" aria-label="Profile overview">
+            <span className="about-v2-index">01 / PROFILE</span>
+            <strong className="about-v2-signature">T.K.</strong>
+            <dl>
+              <div><dt>Focus</dt><dd>Full-stack + AI</dd></div>
+              <div><dt>Approach</dt><dd>Build. Learn. Improve.</dd></div>
+              <div><dt>Strength</dt><dd>End-to-end ownership</dd></div>
+            </dl>
+          </aside>
           <div className="about-v2-intro-content">
             <p className="about-v2-statement">I'm a software engineer working across <strong>full-stack development</strong>, <strong>AI-driven systems</strong>, and <strong>workflow automation</strong>.</p>
             <p className="about-v2-description">I enjoy taking an idea from a rough sketch to a working product. My experience spans building web applications, creating practical internal tools for Google project workflows, and supporting LLM evaluation at QualityAI.</p>
