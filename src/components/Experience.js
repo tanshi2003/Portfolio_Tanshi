@@ -3,21 +3,28 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const experiences = [
   {
-    index: '01', current: true, role: 'Software Development & Automation',
-    company: 'QualityAI (formerly Qualitest)', client: 'Google project', duration: 'Feb 2026 – Present',
+    index: '01',
+    current: false,
+    role: 'Global Scale & Language Specialist (SLS)',
+    company: 'Qualitest Group',
+    client: 'Google project',
+    duration: 'Feb 2026 – Feb 2027',
     points: [
-      'Build internal web applications and workflow automation using React, TypeScript, JavaScript, Google Apps Script, and Google Workspace APIs.',
-      'Develop project monitoring dashboards with live data views, ownership tracking, project health metrics, and automated reporting workflows.',
-      'Contribute to AI/LLM evaluation and data validation pipelines, improving data quality and operational reliability.',
+      'Work across AI, data, and product systems, supporting feature validation, testing, and quality optimisation for global-scale applications.',
+      'Contribute to AI training workflows, LLM evaluation, and data validation to improve the reliability and quality of model and product experiences.',
+      'Build and maintain internal web tools and workflow automations using JavaScript, HTML, CSS, Google Apps Script, and Google Workspace tools.',
     ],
   },
   {
-    index: '02', current: false, role: 'Full Stack Developer Intern',
-    company: 'Pedestal Techno World Pvt. Ltd.', duration: 'Jan 2025 – Jun 2025',
+    index: '02',
+    current: false,
+    role: 'Full Stack Developer Intern',
+    company: 'Pedestal Techno World Pvt. Ltd.',
+    duration: 'Jan 2025 – Jun 2025',
     points: [
       'Developed frontend and backend features for web applications using React.js and Node.js.',
-      'Contributed across the product lifecycle, from requirement analysis and implementation to testing, deployment, and bug fixes.',
-      'Worked with APIs, Git, Render, and Netlify to ship and maintain application features.',
+      'Worked across application requirements, implementation, API integration, testing, deployment, and bug fixes.',
+      'Used Git and deployment platforms including Render and Netlify to ship and maintain application features.',
     ],
   },
 ];
@@ -34,7 +41,7 @@ export default function Experience() {
             <h3>Experience</h3>
             <p className="experience-v2-intro">The teams, products, and real-world problems that have shaped my engineering journey.</p>
           </div>
-          <span className="about-v2-period">2025 — PRESENT</span>
+          <span className="about-v2-period">2025 — 2027</span>
         </header>
 
         <div className="about-v2-roles">
@@ -51,7 +58,7 @@ export default function Experience() {
               <div className="about-v2-role-main">
                 <div className="about-v2-role-top">
                   <div>
-                    <h4>{exp.role}{exp.current && <em>Now</em>}</h4>
+                    <h4>{exp.role}</h4>
                     <p>{exp.company}{exp.client && <span>{exp.client}</span>}</p>
                   </div>
                   <time>{exp.duration}</time>
