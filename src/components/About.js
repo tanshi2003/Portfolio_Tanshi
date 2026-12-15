@@ -15,9 +15,9 @@ const profileFacts = [
 ];
 
 const stats = [
-  { value: '02', label: 'Roles so far' },
-  { value: 'AI + Web', label: 'Working across' },
-  { value: '2025', label: 'Building since' },
+  { value: '10', label: 'Projects built' },
+  { value: '02', label: 'Professional roles' },
+  { value: '03', label: 'Core focus areas' },
 ];
 
 const experiences = [
@@ -62,7 +62,6 @@ export default function About() {
             </div>
             <div className="about-v2-profile-body">
               <p className="about-v2-name">Tanshi Khandelwal</p>
-              <strong className="about-v2-signature">T.K.</strong>
               <dl>
                 {profileFacts.map((fact) => (
                   <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
