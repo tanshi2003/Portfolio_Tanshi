@@ -2321,3 +2321,15 @@ section[id] { scroll-margin-top:105px; }
 .skills-mosaic-row.row-3 .skills-mosaic-tile:nth-child(5n+2) { background:#e4d8cb; }
 .skills-mosaic-window { background:radial-gradient(ellipse at 50% 50%,rgba(182,243,107,.035),transparent 68%),#0b0d0f; }
 .service-showcase-web .service-visual,.service-showcase-flow .service-visual,.service-showcase-ai .service-visual { background:radial-gradient(ellipse at 50% 45%,rgba(182,243,107,.09),transparent 68%)!important; }
+
+/* Company logos and dual-brand Google project treatment */
+.experience-company-logo{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 170px;width:170px;height:76px;padding:8px 10px;border:1px solid rgba(226,235,230,.12);border-radius:12px;background:#050606;overflow:visible}
+.experience-company-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.experience-company-logo.qualitest{background:#050505}
+.experience-company-logo.pedestal{background:#fff}
+.experience-google-mark{position:absolute;right:-13px;bottom:-13px;display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid rgba(226,235,230,.18);border-radius:20px;background:#111713;color:#e8eee7;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.experience-google-mark svg{font-size:15px;color:#4285f4}
+.experience-google-mark small{font:8px 'DM Mono',monospace;letter-spacing:.06em;white-space:nowrap}
+.experience-company-heading{min-width:0}
+.experience-slide-brand{gap:22px}
+@media(max-width:600px){.experience-company-logo{flex-basis:128px;width:128px;height:64px}.experience-slide-brand{gap:15px}.experience-company-heading{flex:1}}
