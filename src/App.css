@@ -3024,3 +3024,54 @@ section[id] { scroll-margin-top:105px; }
   .portfolio-chat-context { flex-wrap: wrap !important; }
   .portfolio-chat-context button { font-size: 9px !important; padding: 6px 8px !important; }
 }
+
+
+/* Compact mobile experience cards: let content determine card height. */
+@media (max-width:700px) {
+  .experience-carousel .experience-slide {
+    min-height:0 !important;
+    height:auto !important;
+    justify-content:flex-start !important;
+    gap:26px !important;
+    padding:22px 18px 26px !important;
+  }
+  .experience-carousel .experience-slide-content {
+    margin-top:0 !important;
+    align-content:start !important;
+    gap:20px !important;
+  }
+  .experience-carousel .experience-slide-brand {
+    padding-bottom:18px !important;
+    margin-bottom:0 !important;
+  }
+  .experience-carousel .experience-slide-content h5 {
+    margin-top:9px !important;
+  }
+}
+/* Helpful navigation actions attached to each AI answer. */
+.portfolio-chat-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.portfolio-chat-actions a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:32px;
+  padding:7px 10px;
+  border:1px solid rgba(182,243,107,.28);
+  border-radius:7px;
+  background:rgba(182,243,107,.07);
+  color:#c7f19e;
+  font:600 10px 'Manrope',sans-serif;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.portfolio-chat-actions a:hover {
+  background:rgba(182,243,107,.14);
+  border-color:rgba(182,243,107,.55);
+  transform:translateY(-1px);
+}
+.portfolio-chat-actions svg { font-size:9px; }
