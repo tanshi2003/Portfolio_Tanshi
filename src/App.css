@@ -2303,3 +2303,21 @@ section[id] { scroll-margin-top:105px; }
 @media(prefers-reduced-motion:reduce) {
  .service-showcase-card,.service-showcase-card .service-visual,.service-showcase-toggle { transition:none!important; }
 }
+
+
+/* Softer edge treatment and richer icon contrast for the moving stack */
+.skills-mosaic-vignette {
+ background:
+  linear-gradient(90deg,rgba(8,11,9,.56) 0%,rgba(8,11,9,.12) 7%,transparent 17%,transparent 83%,rgba(8,11,9,.12) 93%,rgba(8,11,9,.56) 100%),
+  linear-gradient(180deg,rgba(8,11,9,.12),transparent 16%,transparent 84%,rgba(8,11,9,.2));
+}
+.skills-mosaic-tile-icon { filter:drop-shadow(0 3px 8px rgba(0,0,0,.12)); }
+.skills-mosaic-tile:nth-child(4n+1) { background:#e5e9e1; }
+.skills-mosaic-tile:nth-child(4n+2) { background:#c5d4dc; }
+.skills-mosaic-tile:nth-child(4n+3) { background:#e6d9cb; }
+.skills-mosaic-tile:nth-child(4n+4) { background:#c8d8c7; }
+.skills-mosaic-row.row-2 .skills-mosaic-tile:nth-child(5n+1) { background:#c9d4df; }
+.skills-mosaic-row.row-2 .skills-mosaic-tile:nth-child(5n+3) { background:#dce3d1; }
+.skills-mosaic-row.row-3 .skills-mosaic-tile:nth-child(5n+2) { background:#e4d8cb; }
+.skills-mosaic-window { background:radial-gradient(ellipse at 50% 50%,rgba(182,243,107,.035),transparent 68%),#0b0d0f; }
+.service-showcase-web .service-visual,.service-showcase-flow .service-visual,.service-showcase-ai .service-visual { background:radial-gradient(ellipse at 50% 45%,rgba(182,243,107,.09),transparent 68%)!important; }
