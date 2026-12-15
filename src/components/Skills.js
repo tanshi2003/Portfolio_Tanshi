@@ -39,9 +39,9 @@ export default function Skills({ onSelectTech }) {
       <div className="skills-shell">
         <div className="skills-heading">
           <div className="skills-heading-copy">
-            <span className="skills-kicker">SKILLS &amp; TECHNOLOGIES</span>
+            <span className="skills-kicker">THE TOOLKIT / WHAT I BUILD WITH</span>
             <h2 className="skills-title">My tech <em>stack.</em></h2>
-            <p>A toolkit shaped by building real projects, experimenting with ideas, and learning by doing.</p>
+            <p>From interface engineering to AI workflows, these are the tools I use to turn concepts into working products.</p>
           </div>
           <div className="skills-filter-bar" role="tablist" aria-label="Filter tech stack by category">
             {groups.map((group) => (
@@ -83,7 +83,7 @@ export default function Skills({ onSelectTech }) {
             ))}
           </AnimatePresence>
         </div>
-        <div className="skills-bottom-note"><span>TOOLS I USE TO MAKE THINGS WORK</span><span className="skills-bottom-hint">TECHS WITH ↗ JUMP TO MATCHING PROJECTS</span></div>
+        <div className="skills-bottom-note"><span>A PRACTICAL TOOLKIT FOR BUILDING AND SHIPPING</span><span className="skills-bottom-hint">SELECTED TECHNOLOGIES LINK TO PROJECTS</span></div>
       </div>
     </section>
   );
