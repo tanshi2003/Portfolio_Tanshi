@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { FaArrowLeft, FaArrowRight, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaArrowLeft, FaArrowRight } from 'react-icons/fa6';
+import { SiGoogle } from 'react-icons/si';
 
 const experiences = [
- { index:'01', role:'Global Scale & Language Specialist (SLS)', company:'Qualitest Group', client:'Google project', duration:'Feb 2026 – Feb 2027', mark:'Q', markClass:'qualitest', toolkit:['JavaScript','HTML / CSS','Apps Script','LLM evaluation'], points:['Work across AI, data, and product systems, supporting feature validation, testing, and quality optimisation for global-scale applications.','Contribute to AI training workflows, LLM evaluation, and data validation to improve the reliability and quality of model and product experiences.','Build and maintain internal web tools and workflow automations using JavaScript, HTML, CSS, Google Apps Script, and Google Workspace tools.'] },
- { index:'02', role:'Full Stack Developer Intern', company:'Pedestal Techno World Pvt. Ltd.', duration:'Jan 2025 – Jun 2025', mark:'P', markClass:'pedestal', toolkit:['React','Node.js','Git','Render','Netlify'], points:['Developed frontend and backend features for web applications using React.js and Node.js.','Worked across application requirements, implementation, API integration, testing, deployment, and bug fixes.','Used Git and deployment platforms including Render and Netlify to ship and maintain application features.'] },
+ { index:'01', role:'Global Scale & Language Specialist (SLS)', company:'Qualitest Group', client:'Google project', duration:'Feb 2026 – Feb 2027', logo:`${process.env.PUBLIC_URL}/images/qualityai-logo.webp`, markClass:'qualitest', toolkit:['JavaScript','HTML / CSS','Apps Script','LLM evaluation'], points:['Work across AI, data, and product systems, supporting feature validation, testing, and quality optimisation for global-scale applications.','Contribute to AI training workflows, LLM evaluation, and data validation to improve the reliability and quality of model and product experiences.','Build and maintain internal web tools and workflow automations using JavaScript, HTML, CSS, Google Apps Script, and Google Workspace tools.'] },
+ { index:'02', role:'Full Stack Developer Intern', company:'Pedestal Techno World Pvt. Ltd.', duration:'Jan 2025 – Jun 2025', logo:`${process.env.PUBLIC_URL}/images/pedestal-logo.webp`, markClass:'pedestal', toolkit:['React','Node.js','Git','Render','Netlify'], points:['Developed frontend and backend features for web applications using React.js and Node.js.','Worked across application requirements, implementation, API integration, testing, deployment, and bug fixes.','Used Git and deployment platforms including Render and Netlify to ship and maintain application features.'] },
 ];
 
 export default function Experience() {
@@ -19,7 +20,7 @@ export default function Experience() {
    </header>
    <div className="experience-carousel-track" ref={trackRef} onScroll={onScroll} aria-label="Career experience carousel">
     {experiences.map((exp,index)=><article className="experience-slide" key={exp.index}>
-      <div className="experience-slide-brand"><div className={`experience-company-mark ${exp.markClass}`}>{exp.mark}</div><div><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.client&&<span className="experience-client">{exp.client}</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
+      <div className="experience-slide-brand"><div className={`experience-company-logo ${exp.markClass}`}><img src={exp.logo} alt={`${exp.company} logo`} />{index===0&&<span className="experience-google-mark" title="Google project"><SiGoogle/><small>GOOGLE PROJECT</small></span>}</div><div className="experience-company-heading"><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.client&&<span className="experience-client">{exp.client}</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
       <div className="experience-slide-content"><div><span className="experience-role-label">ROLE</span><h5>{exp.role}</h5><div className="experience-slide-tags">{exp.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div></div><ul>{exp.points.map(point=><li key={point}>{point}</li>)}</ul></div>
       <span className="experience-slide-watermark">0{index+1}</span>
     </article>)}
