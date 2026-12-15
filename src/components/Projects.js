@@ -167,7 +167,6 @@ const techAliases = {
   'gemini api': ['gemini api'],
   'react native': ['react native'],
   supabase: ['supabase auth', 'supabase edge functions'],
-  'rest apis': ['rest api', 'rest apis'],
 };
 
 const projectMatchesTech = (project, techName) => {

@@ -2147,3 +2147,73 @@ section[id] { scroll-margin-top:105px; }
 @media(prefers-reduced-motion:reduce) {
  .skills-icon-tile,.skills-icon-tile-symbol { transition:none!important; }
 }
+
+
+/* CINEMATIC TECH STACK: moving editorial mosaic inspired by the supplied video */
+.skills-cinematic { overflow:hidden; position:relative; }
+.skills-cinematic-heading { align-items:flex-end; }
+.skills-cinematic-stats { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px 18px; padding-bottom:8px; }
+.skills-cinematic-stats span { display:flex; align-items:center; gap:7px; color:#859187; font:9px 'DM Mono',monospace; letter-spacing:.08em; white-space:nowrap; }
+.skills-cinematic-stats b { color:var(--accent); font-size:14px; font-weight:600; }
+.skills-cinematic-stats i { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); }
+.skills-mosaic-window { position:relative; height:clamp(480px,58vw,690px); overflow:hidden; background:#080b09; border:1px solid rgba(226,235,230,.12); isolation:isolate; }
+.skills-mosaic-camera { position:absolute; inset:-8% -12%; display:flex; flex-direction:column; justify-content:center; gap:12px; width:124%; height:116%; transform:rotate(-3deg) scale(1.02); animation:skills-camera-drift 22s ease-in-out infinite alternate; }
+.skills-mosaic-row { width:max-content; overflow:visible; }
+.skills-mosaic-track { display:flex; align-items:stretch; gap:12px; width:max-content; animation:skills-mosaic-left 52s linear infinite; }
+.skills-mosaic-row.row-2 .skills-mosaic-track { animation-name:skills-mosaic-right; animation-duration:64s; }
+.skills-mosaic-row.row-3 .skills-mosaic-track { animation-duration:58s; }
+.skills-mosaic-row:hover .skills-mosaic-track { animation-play-state:paused; }
+.skills-mosaic-tile { position:relative; flex:0 0 220px; height:174px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:8px; padding:19px; overflow:hidden; text-align:left; border:0; border-radius:2px; color:#101411; background:#dfe8dc; cursor:pointer; box-shadow:0 7px 24px rgba(0,0,0,.2); }
+.skills-mosaic-tile::before { content:""; position:absolute; width:210px; height:210px; right:-90px; top:-110px; border:1px solid rgba(10,20,12,.13); border-radius:50%; box-shadow:0 0 0 22px rgba(10,20,12,.025),0 0 0 46px rgba(10,20,12,.025); }
+.skills-mosaic-tile:nth-child(4n+2) { background:#a9bdc8; }
+.skills-mosaic-tile:nth-child(4n+3) { background:#e9e3d4; }
+.skills-mosaic-tile:nth-child(4n+4) { background:#c9ddcc; }
+.skills-mosaic-tile.is-wide { flex-basis:340px; height:220px; }
+.skills-mosaic-tile.is-tall { height:194px; }
+.skills-mosaic-tile.is-unlinked { filter:saturate(.42); opacity:.68; }
+.skills-mosaic-tile.is-linked:hover { filter:saturate(1.08); box-shadow:0 14px 34px rgba(0,0,0,.34); }
+.skills-mosaic-tile-icon { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:48px; height:48px; font-size:32px; color:#111813; }
+.skills-mosaic-tile-name { position:relative; z-index:1; color:#111813; font:600 clamp(19px,2vw,28px)/1 'Manrope',sans-serif; letter-spacing:-.055em; }
+.skills-mosaic-tile-meta { position:relative; z-index:1; max-width:80%; color:rgba(17,24,19,.62); font:9px 'DM Mono',monospace; letter-spacing:.07em; text-transform:uppercase; }
+.skills-mosaic-tile-count { position:absolute; z-index:1; right:16px; top:15px; color:rgba(17,24,19,.55); font:11px 'DM Mono',monospace; }
+.skills-mosaic-row.row-2 .skills-mosaic-tile:nth-child(5n+1) { background:#b9c9d4; }
+.skills-mosaic-row.row-2 .skills-mosaic-tile:nth-child(5n+3) { background:#dce8d9; }
+.skills-mosaic-row.row-3 .skills-mosaic-tile:nth-child(5n+2) { background:#e8dfd0; }
+.skills-mosaic-vignette { position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(90deg,#080b09 0%,transparent 12%,transparent 88%,#080b09 100%),linear-gradient(180deg,rgba(8,11,9,.2),transparent 20%,transparent 80%,rgba(8,11,9,.35)); }
+.skills-mosaic-label { position:absolute; z-index:3; left:18px; right:18px; bottom:15px; display:flex; justify-content:space-between; gap:12px; color:rgba(235,242,235,.65); font:9px 'DM Mono',monospace; letter-spacing:.11em; pointer-events:none; }
+.skills-cinematic-footer { display:flex; justify-content:space-between; align-items:center; gap:14px; padding-top:17px; color:#9ba69d; font:10px 'DM Mono',monospace; letter-spacing:.08em; }
+.skills-cinematic-footer>span { display:flex; align-items:center; }
+.skills-cinematic-footer button { padding:7px 10px; border:1px solid rgba(182,243,107,.32); background:transparent; color:var(--accent); font:10px 'DM Mono',monospace; cursor:pointer; }
+@keyframes skills-mosaic-left { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes skills-mosaic-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+@keyframes skills-camera-drift { 0% { transform:rotate(-3deg) scale(1.01) translate3d(0,0,0); } 100% { transform:rotate(-1deg) scale(1.09) translate3d(-1.5%,1%,0); } }
+.skills-mosaic-window:hover .skills-mosaic-camera { animation-play-state:paused; }
+@media(max-width:900px) {
+ .skills-cinematic-heading { align-items:flex-start; flex-direction:column; gap:20px; }
+ .skills-cinematic-stats { justify-content:flex-start; }
+ .skills-mosaic-window { height:540px; }
+ .skills-mosaic-tile { flex-basis:190px; height:155px; }
+ .skills-mosaic-tile.is-wide { flex-basis:280px; height:190px; }
+}
+@media(max-width:600px) {
+ .skills-mosaic-window { height:480px; }
+ .skills-mosaic-camera { inset:-6% -35%; width:170%; height:112%; gap:9px; }
+ .skills-mosaic-track { gap:9px; }
+ .skills-mosaic-tile { flex-basis:160px; height:138px; padding:14px; }
+ .skills-mosaic-tile.is-wide { flex-basis:230px; height:170px; }
+ .skills-mosaic-tile-icon { width:36px; height:36px; font-size:25px; }
+ .skills-mosaic-tile-name { font-size:19px; }
+ .skills-mosaic-label { left:11px; right:11px; font-size:8px; }
+ .skills-cinematic-footer { align-items:flex-start; flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .skills-mosaic-camera,.skills-mosaic-track { animation:none!important; }
+}
+
+
+/* Keep the profile subject higher in the mobile portrait crop. */
+@media (max-width: 650px) {
+  .about-v2-photo-wrap img {
+    object-position: center 90%;
+  }
+}

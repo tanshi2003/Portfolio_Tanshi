@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Typed from 'typed.js';
-import { FaArrowUpRightFromSquare, FaGithub, FaLinkedinIn, FaArrowDown } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaArrowDown } from 'react-icons/fa6';
 
 const Home = () => {
   const typedRef = useRef(null);
