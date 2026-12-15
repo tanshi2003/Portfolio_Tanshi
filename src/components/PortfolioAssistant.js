@@ -1,10 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FaArrowUp, FaRobot, FaXmark, FaLinkedinIn, FaEnvelope, FaWhatsapp, FaRegMessage } from 'react-icons/fa6';
+import { FaArrowUp, FaRobot, FaXmark, FaLinkedinIn, FaEnvelope, FaWhatsapp, FaRegMessage, FaArrowRight } from 'react-icons/fa6';
 
 const CHAT_ENDPOINT = process.env.REACT_APP_PORTFOLIO_CHAT_ENDPOINT || 'https://wttaesvqoqwbnlcnwavz.supabase.co/functions/v1/portfolio-chat';
 const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '917817822675';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209';
 const EMAIL = 'tanshikhandelwal03@gmail.com';
+
+const topicActions = {
+  experience: [{label:'Explore experience',href:'#experience'}],
+  projects: [{label:'Explore projects',href:'#projects'}],
+  stack: [{label:'Explore tech stack',href:'#skills'},{label:'See related projects',href:'#projects'}],
+  collaboration: [{label:'Contact Tanshi',href:'#contact'}],
+};
+
+const getActions = (prompt, reply='') => {
+  const text = `${prompt} ${reply}`.toLowerCase();
+  if (/experience|career|intern|qualitest|pedestal|google project/.test(text)) return topicActions.experience;
+  if (/tech stack|technolog|skill|language|framework|database|react|node|python|gemini|rag|fastapi|supabase/.test(text)) return topicActions.stack;
+  if (/collaborat|hire|contact|available|opportunit/.test(text)) return topicActions.collaboration;
+  if (/project|saffron|telecrm|email ai|resume analyzer|framecheck/.test(text)) return topicActions.projects;
+  return [{label:'Explore projects',href:'#projects'},{label:'View experience',href:'#experience'}];
+};
 
 const starterPrompts = [
   'Tell me about Tanshi’s engineering experience.',
@@ -37,7 +53,8 @@ export default function PortfolioAssistant() {
       const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:messages.filter(item=>item.role==='user'||item.role==='assistant').slice(-10).map(({role,content})=>({role,content}))})});
       const data=await response.json();
       if(!response.ok) throw new Error(data.error||'The assistant could not respond.');
-      setMessages(current=>[...current,{role:'assistant',content:data.reply||'I could not form a response just now. Please try again.'}]);
+      const reply=data.reply||'I could not form a response just now. Please try again.';
+      setMessages(current=>[...current,{role:'assistant',content:reply,actions:getActions(message,reply)}]);
     } catch(error) {
       setMessages(current=>[...current,{role:'assistant',content:error.message||'Connection issue. Please try again in a moment.'}]);
     } finally { setBusy(false); }
@@ -52,7 +69,7 @@ export default function PortfolioAssistant() {
       </header>
       <div className="portfolio-chat-context"><span>ASK ABOUT</span>{['Experience','Projects','Tech stack','Collaboration'].map((topic) => <button type="button" key={topic} onClick={() => send(({Experience:'Tell me about Tanshi’s engineering experience.',Projects:'Which AI and full-stack projects has she built?', 'Tech stack':'What technologies does Tanshi work with?',Collaboration:'How can a recruiter or team collaborate with Tanshi?'})[topic])}>{topic}</button>)}</div>
       <div className="portfolio-chat-messages" aria-live="polite">
-        {messages.map((item,index)=><div className={`portfolio-chat-message ${item.role}`} key={index}><span>{item.role==='assistant'?'AI':'YOU'}</span><p>{item.content}</p></div>)}
+        {messages.map((item,index)=><div className={`portfolio-chat-message ${item.role}`} key={index}><span>{item.role==='assistant'?'AI':'YOU'}</span><p>{item.content}</p>{item.role==='assistant'&&item.actions?.length>0&&<div className="portfolio-chat-actions">{item.actions.map(action=><a key={action.href} href={action.href} onClick={()=>setOpen(false)}>{action.label}<FaArrowRight/></a>)}</div>}</div>)}
         {busy&&<div className="portfolio-chat-message assistant"><span>AI</span><p className="portfolio-chat-typing">Thinking<span>.</span><span>.</span><span>.</span></p></div>}
         {messages.length===1&&<div className="portfolio-chat-prompts">{starterPrompts.map(prompt=><button type="button" key={prompt} onClick={()=>send(prompt)}>{prompt}<b>↗</b></button>)}</div>}
         <div ref={endRef}/>
