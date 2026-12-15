@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaArrowUp, FaRobot, FaXmark, FaLinkedinIn, FaEnvelope, FaWhatsapp, FaRegMessage } from 'react-icons/fa6';
 
-const CHAT_ENDPOINT = process.env.REACT_APP_PORTFOLIO_CHAT_ENDPOINT;
+const CHAT_ENDPOINT = process.env.REACT_APP_PORTFOLIO_CHAT_ENDPOINT || 'https://wttaesvqoqwbnlcnwavz.supabase.co/functions/v1/portfolio-chat';
 const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '917817822675';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209';
 const EMAIL = 'tanshikhandelwal03@gmail.com';
@@ -50,7 +50,7 @@ export default function PortfolioAssistant() {
         <div><strong>Portfolio assistant</strong><span><i/> AI-powered · Multilingual</span></div>
         <button type="button" onClick={()=>setOpen(false)} aria-label="Close assistant"><FaXmark/></button>
       </header>
-      <div className="portfolio-chat-context"><span>ASK ABOUT</span><b>Experience</b><b>Projects</b><b>Tech stack</b><b>Collaboration</b></div>
+      <div className="portfolio-chat-context"><span>ASK ABOUT</span>{['Experience','Projects','Tech stack','Collaboration'].map((topic) => <button type="button" key={topic} onClick={() => send(({Experience:'Tell me about Tanshi’s engineering experience.',Projects:'Which AI and full-stack projects has she built?', 'Tech stack':'What technologies does Tanshi work with?',Collaboration:'How can a recruiter or team collaborate with Tanshi?'})[topic])}>{topic}</button>)}</div>
       <div className="portfolio-chat-messages" aria-live="polite">
         {messages.map((item,index)=><div className={`portfolio-chat-message ${item.role}`} key={index}><span>{item.role==='assistant'?'AI':'YOU'}</span><p>{item.content}</p></div>)}
         {busy&&<div className="portfolio-chat-message assistant"><span>AI</span><p className="portfolio-chat-typing">Thinking<span>.</span><span>.</span><span>.</span></p></div>}
