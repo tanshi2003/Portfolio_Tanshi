@@ -16,7 +16,7 @@ const Visual = ({type}) => {
 export default function Services() {
  const [expanded,setExpanded] = useState([]);
  const [showAll,setShowAll] = useState(false);
- const toggle = (slug) => setExpanded((items)=>items.includes(slug)?items.filter((x)=>x!==slug):[...items,slug]);
+ const toggle = (slug) => { setShowAll(false); setExpanded((items)=>items.includes(slug)?items.filter((x)=>x!==slug):[...items,slug]); };
  return <section className="services section-dark services-showcase" id="services">
   <div className="max-width">
    <div className="section-heading reveal">
