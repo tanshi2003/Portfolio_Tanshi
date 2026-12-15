@@ -2991,3 +2991,36 @@ section[id] { scroll-margin-top:105px; }
     touch-action: pan-y !important;
   }
 }
+
+
+/* Chat topic shortcuts are real buttons, styled to match the existing chips. */
+.portfolio-chat-context button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 30px !important;
+  padding: 6px 10px !important;
+  border: 1px solid rgba(210,226,211,.13) !important;
+  border-radius: 7px !important;
+  background: rgba(255,255,255,.025) !important;
+  color: #cbd4cb !important;
+  font: 500 10px 'Manrope',sans-serif !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: background .2s ease,border-color .2s ease,color .2s ease !important;
+}
+.portfolio-chat-context button:hover,
+.portfolio-chat-context button:focus-visible {
+  border-color: rgba(182,243,107,.42) !important;
+  background: rgba(182,243,107,.08) !important;
+  color: #c7f19e !important;
+  outline: none !important;
+}
+@media(max-width:520px) {
+  .portfolio-chat-context { flex-wrap: wrap !important; }
+  .portfolio-chat-context button { font-size: 9px !important; padding: 6px 8px !important; }
+}
