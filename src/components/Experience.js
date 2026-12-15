@@ -66,8 +66,8 @@ export default function Experience() {
                   <time>{exp.duration}</time>
                 </div>
                 <ul>{exp.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                <div className="experience-v2-toolkit" role="list" aria-label="Technologies and workflows">
-                  {exp.toolkit.map((item) => <span role="listitem" key={item}>{item}</span>)}
+                <div className="experience-v2-toolkit" aria-label="Technologies and workflows">
+                  {exp.toolkit.map((item) => <span key={item}>{item}</span>)}
                 </div>
               </div>
             </motion.article>
