@@ -8,6 +8,7 @@ import Services from './components/Services';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import PortfolioAssistant from './components/PortfolioAssistant';
 import './App.css';
 
 function App() {
@@ -56,6 +57,7 @@ function App() {
             onClearTech={() => setSelectedStackTech(null)}
           />
           <Contact />
+          <PortfolioAssistant />
         </main>
         <footer className="site-footer">
           <div className="footer-inner">
