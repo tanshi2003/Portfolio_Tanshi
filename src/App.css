@@ -2059,7 +2059,7 @@ section[id] { scroll-margin-top:105px; }
   .home .console-float,
   .home .home-meta,
   .home .scroll-cue {
-    display: initial !important;
+    display: block !important;
   }
   .home .home-grid,
   .home .home-orbit,
