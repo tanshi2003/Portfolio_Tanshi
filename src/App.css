@@ -2932,3 +2932,62 @@ section[id] { scroll-margin-top:105px; }
     font-size: 11px !important;
   }
 }
+
+
+/* Project modal: native touch scrolling, including mobile Safari/Chrome. */
+.project-modal-backdrop {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.project-modal {
+  min-height: 0 !important;
+  max-height: min( min(820px, calc(100svh - 80px)), 92vh) !important;
+  overflow: hidden !important;
+  touch-action: pan-y;
+}
+.project-modal-body {
+  min-height: 0 !important;
+  min-width: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  pointer-events: auto !important;
+  scrollbar-gutter: stable;
+}
+.project-modal-body * { touch-action: pan-y; }
+.project-modal-visual { flex-shrink: 0 !important; }
+.project-modal-close, .project-orbit-arrow { touch-action: manipulation; }
+@media (max-width: 700px) {
+  .project-modal-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+    padding: 12px 12px 92px !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+  }
+  .project-modal {
+    width: 100% !important;
+    max-height: calc(100svh - 118px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    touch-action: pan-y !important;
+  }
+  .project-modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+  }
+}
