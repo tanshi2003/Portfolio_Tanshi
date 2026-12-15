@@ -15,7 +15,7 @@ const profileFacts = [
 
 const stats = [
   { value: '10', label: 'Projects showcased' },
-  { value: '02', label: 'Work experiences' },
+  { value: '2025', label: 'B.Tech graduate' },
   { value: '03', label: 'Core focus areas' },
 ];
 
@@ -49,7 +49,7 @@ export default function About() {
 
           <div className="about-v2-intro-content">
             <p className="about-v2-statement">I'm a software engineer working across <strong>full-stack development</strong>, <strong>AI-driven systems</strong>, and <strong>workflow automation</strong>.</p>
-            <p className="about-v2-description">I enjoy taking an idea from a rough sketch to a working product. My experience spans building web applications, creating practical internal tools for Google project workflows, and supporting LLM evaluation at QualityAI.</p>
+            <p className="about-v2-description">I enjoy taking an idea from a rough sketch to a working product. I build web applications, explore AI-powered solutions, and create practical automations that make complex workflows simpler.</p>
             <div className="about-v2-stats" aria-label="At a glance">
               {stats.map((stat) => (
                 <div className="about-v2-stat" key={stat.label}>
