@@ -5,6 +5,7 @@ import { FaBars, FaXmark } from 'react-icons/fa6';
 const links = [
   ['Overview', 'home'],
   ['About', 'about'],
+  ['Experience', 'experience'],
   ['Services', 'services'],
   ['Stack', 'skills'],
   ['Work', 'projects'],
