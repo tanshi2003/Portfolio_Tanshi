@@ -39,16 +39,16 @@ const getActions = (prompt, reply='') => {
   return actions.filter((action,index,self)=>self.findIndex(item=>item.href===action.href)===index);
 };
 
-const renderMessageText = (content) => content.split('\\n').map((line,index) => {
-  const bullet = /^\\s*(?:\\*|-|•)\\s+/.test(line);
-  const cleanLine = line.replace(/^\\s*(?:\\*|-|•)\\s+/, '');
-  const parts = cleanLine.split(/(\\*\\*[^*]+\\*\\*)/g).filter(Boolean);
+const renderMessageText = (content) => content.split('\n').map((line,index,lines) => {
+  const bullet = /^\s*(?:\*|-|•)\s+/.test(line);
+  const cleanLine = line.replace(/^\s*(?:\*|-|•)\s+/, '');
+  const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
   return <React.Fragment key={index}>
     {bullet && <span className="portfolio-chat-bullet">• </span>}
     {parts.map((part,partIndex) => part.startsWith('**') && part.endsWith('**')
       ? <strong key={partIndex}>{part.slice(2,-2)}</strong>
-      : <React.Fragment key={partIndex}>{part.replace(/\\*\\*/g,'')}</React.Fragment>)}
-    {index < content.split('\\n').length-1 && <br/>}
+      : <React.Fragment key={partIndex}>{part.replace(/\*\*/g,'')}</React.Fragment>)}
+    {index < lines.length-1 && <br/>}
   </React.Fragment>;
 });
 
