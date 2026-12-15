@@ -3153,3 +3153,45 @@ section[id] { scroll-margin-top:105px; }
  .experience-role-entry-heading time { white-space:normal; }
  .experience-role-timeline { gap:21px; }
 }
+
+
+/* Final mobile project modal proportions: use the available screen instead of leaving a dead zone. */
+@media (max-width:700px) {
+  .project-modal-backdrop {
+    align-items:flex-start !important;
+    padding:12px 12px 104px !important;
+  }
+  .project-modal {
+    height:calc(100svh - 190px) !important;
+    max-height:calc(100svh - 190px) !important;
+    min-height:420px !important;
+    margin:0 auto !important;
+  }
+  .project-modal-visual {
+    height:clamp(180px,27svh,250px) !important;
+    max-height:27svh !important;
+    padding:14px !important;
+  }
+  .project-modal-visual img {
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+  }
+  .project-modal-body {
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    padding:28px 22px 36px !important;
+  }
+  .project-carousel-orbit { position:fixed !important; }
+  .project-orbit-arrow {
+    bottom:18px !important;
+    top:auto !important;
+    width:52px !important;
+    height:58px !important;
+  }
+  .project-orbit-progress { bottom:34px !important; }
+}
+@media (max-height:650px) and (max-width:700px) {
+  .project-modal { height:calc(100svh - 150px) !important; max-height:calc(100svh - 150px) !important; }
+  .project-modal-visual { height:22svh !important; max-height:22svh !important; }
+}
