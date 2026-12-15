@@ -3075,3 +3075,64 @@ section[id] { scroll-margin-top:105px; }
   transform:translateY(-1px);
 }
 .portfolio-chat-actions svg { font-size:9px; }
+
+
+/* Mobile project detail modal: clearer image-to-details rhythm and touch swipe navigation. */
+@media (max-width:700px) {
+  .project-modal-backdrop {
+    display:flex !important;
+    align-items:flex-start !important;
+    justify-content:center !important;
+    padding:14px 12px 100px !important;
+    overflow-y:auto !important;
+    touch-action:pan-y pinch-zoom !important;
+  }
+  .project-modal {
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:620px !important;
+    max-height:calc(100svh - 126px) !important;
+    margin:0 auto !important;
+    overflow:hidden !important;
+    touch-action:pan-y pinch-zoom !important;
+  }
+  .project-modal-visual {
+    flex:0 0 auto !important;
+    width:100% !important;
+    height:clamp(190px,30svh,270px) !important;
+    min-height:0 !important;
+    padding:16px !important;
+    border-right:0 !important;
+    border-bottom:1px solid #29352e !important;
+  }
+  .project-modal-visual img {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    object-position:center !important;
+  }
+  .project-modal-body {
+    flex:1 1 auto !important;
+    width:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:32px 22px 34px !important;
+    touch-action:pan-y pinch-zoom !important;
+    -webkit-overflow-scrolling:touch !important;
+    overscroll-behavior-y:contain !important;
+  }
+  .project-modal-body * {
+    touch-action:pan-y pinch-zoom !important;
+  }
+  .project-modal-header { margin-bottom:20px !important; }
+  .project-modal-body h3 { margin-bottom:14px !important; }
+  .project-modal-grid { margin-top:28px !important; padding-top:24px !important; }
+  .project-modal-actions { margin-top:30px !important; }
+}
+/* Keep swipe gestures available on the dialog while preserving vertical reading scroll. */
+.project-modal { touch-action:pan-y pinch-zoom; }
