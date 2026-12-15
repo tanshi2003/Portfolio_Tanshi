@@ -1614,3 +1614,82 @@ section[id] { scroll-margin-top:105px; }
     flex:0 0 38px;
   }
 }
+
+
+/* Frostrek-inspired refinements for the existing charcoal + lime portfolio */
+.skills {
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(182,243,107,.055), transparent 34%),
+    #0b0d0f;
+}
+.skills-heading { gap: 30px; margin-bottom: 42px; }
+.skills-heading-copy { grid-template-columns: minmax(0,1fr) minmax(260px,390px); }
+.skills-title { max-width: 720px; }
+.skills-filter-bar { gap: 7px; }
+.skills-filter-btn { border-radius: 7px; padding: 11px 15px; }
+.skills-rows { border-top-color: rgba(226,235,230,.16); }
+.skills-row { grid-template-columns: minmax(220px,.36fr) minmax(0,1fr); gap: 42px; padding: 34px 0; }
+.skills-row::before { opacity: .55; }
+.skills-row-meta h3 { font-size: 21px; }
+.skills-pill-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 18px; }
+.skills-pill { min-height: 46px; padding: 10px 7px; font-size: 12.5px; }
+.skills-bottom-note { margin-top: 26px; }
+.about { background:
+  radial-gradient(ellipse at 8% 12%, rgba(182,243,107,.045), transparent 30%),
+  #0e1110; }
+.about-heading { align-items: end; margin-bottom: 48px; }
+.about-grid { grid-template-columns: minmax(280px,.82fr) minmax(0,1.5fr); gap: 58px; }
+.about-summary {
+  top: 112px; padding: 30px 27px 29px;
+  border: 1px solid rgba(226,235,230,.13);
+  border-top: 2px solid rgba(182,243,107,.6);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(25,32,27,.96), rgba(16,20,18,.96));
+  box-shadow: 0 24px 70px rgba(0,0,0,.22);
+}
+.about-summary::before { opacity: .3; }
+.about-summary-heading { font-size: 25px; letter-spacing: -.04em; }
+.about-summary p { font-size: 13.5px; line-height: 1.9; }
+.about-pills { gap: 8px; }
+.about-pill { border-radius: 5px; padding: 8px 10px; font-size: 10px; }
+.about-cv-btn { border-radius: 5px; }
+.about-exp-header { align-items: end; }
+.about-exp-heading { font-size: 28px; letter-spacing: -.04em; }
+.exp-list { gap: 18px; }
+.exp-card {
+  border: 1px solid rgba(226,235,230,.12);
+  border-left: 2px solid rgba(182,243,107,.7);
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(24,30,26,.9), rgba(17,21,19,.96));
+  box-shadow: 0 14px 40px rgba(0,0,0,.14);
+}
+.exp-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(182,243,107,.28);
+  border-left-color: var(--accent);
+  background: linear-gradient(135deg, rgba(29,37,30,.96), rgba(18,23,20,.98));
+}
+.exp-role { font-size: 18px; }
+.exp-company { color: #a5b0a7; }
+.exp-client-tag { border-radius: 3px; }
+.exp-duration { border-radius: 4px; }
+.exp-points { gap: 11px; }
+.exp-points li { line-height: 1.8; }
+
+@media (max-width: 960px) {
+  .about-grid { grid-template-columns: 1fr; gap: 38px; }
+  .about-summary { position: relative; top: auto; max-width: 100%; }
+  .skills-heading-copy { grid-template-columns: 1fr; }
+  .skills-row { grid-template-columns: minmax(190px,.4fr) minmax(0,1fr); gap: 26px; }
+}
+@media (max-width: 760px) {
+  .skills-row { grid-template-columns: 1fr; gap: 16px; }
+  .about-heading { align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .skills-pill-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .about-summary { padding: 24px 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-row, .skills-pill, .exp-card { transition: none !important; }
+}
