@@ -18,7 +18,6 @@ const projects = [
       'HTML5',
       'CSS3',
       'JavaScript',
-      'Node.js',
       'Supabase Edge Functions',
       'Supabase Auth',
       'PostgreSQL',
@@ -30,7 +29,7 @@ const projects = [
     github: 'https://github.com/tanshi2003/Restaurant-website',
     demo: 'https://tanshi2003.github.io/Restaurant-website/',
     overview: 'A multi-cuisine restaurant platform with searchable menus, dietary filters, customer accounts, saved delivery details, and order history. Olive, its Gemini-powered AI agent, recommends dishes and manages the shopping bag.',
-    contribution: 'Built the vanilla HTML, CSS, and JavaScript storefront and customer flows. Integrated Supabase Auth and PostgreSQL for accounts and order data, plus Supabase Edge Functions for secure order handling and Gemini function calling. Added menu retrieval, validated cart actions, dietary filtering, and responsive UI. Online payment is a visual-only selector; no payment gateway or transaction processing is connected.',
+    contribution: 'Built the responsive website and Expo / React Native mobile app. Integrated Supabase Auth and PostgreSQL for accounts and order data, plus Supabase Edge Functions for secure order handling and Gemini-powered food guidance. Added menu retrieval, validated cart actions, dietary filtering, and responsive UI. Online payment is a visual-only selector; no payment gateway or transaction processing is connected.',
   },
   {
     number: '02',
@@ -167,6 +166,8 @@ const techAliases = {
   'rest apis': ['rest api', 'rest apis'],
   'gemini api': ['gemini api'],
   'react native': ['react native'],
+  supabase: ['supabase auth', 'supabase edge functions'],
+  'rest apis': ['rest api', 'rest apis'],
 };
 
 const projectMatchesTech = (project, techName) => {
