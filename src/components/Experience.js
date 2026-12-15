@@ -4,7 +4,7 @@ import { FaArrowLeft, FaArrowRight } from 'react-icons/fa6';
 const experiences = [
  {
   index:'01',
-  company:'Google via Qualitest Group',
+  company:'QualityAI (formerly known as Qualitest Group)',
   duration:'Feb 2026 – Present',
   logo:`${process.env.PUBLIC_URL}/images/Qualityai.png`,
   clientLogo:`${process.env.PUBLIC_URL}/images/Google.png`,
@@ -59,7 +59,7 @@ export default function Experience() {
    </header>
    <div className="experience-carousel-track" ref={trackRef} onScroll={onScroll} aria-label="Career experience carousel">
     {experiences.map((exp,index)=><article className="experience-slide" key={exp.index}>
-      <div className="experience-slide-brand"><div className={`experience-company-logo ${exp.markClass}`}><img className="experience-employer-logo" src={exp.logo} alt={`${exp.company} logo`} /></div><div className="experience-company-heading"><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.clientLogo&&<span className="experience-client"><img src={exp.clientLogo} alt="" />Google project</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
+      <div className="experience-slide-brand"><div className={`experience-company-logo ${exp.markClass}`}><img className="experience-employer-logo" src={exp.logo} alt={`${exp.company} logo`} /></div><div className="experience-company-heading"><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.clientLogo&&<span className="experience-client"><img src={exp.clientLogo} alt="" />Client: Google</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
       <div className="experience-slide-content">{exp.roles ? <div className="experience-role-timeline">{exp.roles.map((role,roleIndex)=><section className="experience-role-entry" key={role.role}><div className="experience-role-entry-heading"><div><span className="experience-role-label">ROLE / 0{roleIndex+1}</span><h5>{role.role}</h5></div><time>{role.duration}</time></div><div className="experience-slide-tags">{role.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div><ul>{role.points.map(point=><li key={point}>{point}</li>)}</ul></section>)}</div> : <><div><span className="experience-role-label">ROLE</span><h5>{exp.role}</h5><div className="experience-slide-tags">{exp.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div></div><ul>{exp.points.map(point=><li key={point}>{point}</li>)}</ul></>}</div>
       <span className="experience-slide-watermark">0{index+1}</span>
     </article>)}
