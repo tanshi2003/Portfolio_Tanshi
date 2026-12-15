@@ -9,6 +9,7 @@ const experiences = [
     company: 'Qualitest Group',
     client: 'Google project',
     duration: 'Feb 2026 – Feb 2027',
+    toolkit: ['JavaScript', 'HTML / CSS', 'Apps Script', 'LLM evaluation'],
     points: [
       'Work across AI, data, and product systems, supporting feature validation, testing, and quality optimisation for global-scale applications.',
       'Contribute to AI training workflows, LLM evaluation, and data validation to improve the reliability and quality of model and product experiences.',
@@ -21,6 +22,7 @@ const experiences = [
     role: 'Full Stack Developer Intern',
     company: 'Pedestal Techno World Pvt. Ltd.',
     duration: 'Jan 2025 – Jun 2025',
+    toolkit: ['React', 'Node.js', 'Git', 'Render', 'Netlify'],
     points: [
       'Developed frontend and backend features for web applications using React.js and Node.js.',
       'Worked across application requirements, implementation, API integration, testing, deployment, and bug fixes.',
@@ -64,6 +66,9 @@ export default function Experience() {
                   <time>{exp.duration}</time>
                 </div>
                 <ul>{exp.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <div className="experience-v2-toolkit" role="list" aria-label="Technologies and workflows">
+                  {exp.toolkit.map((item) => <span role="listitem" key={item}>{item}</span>)}
+                </div>
               </div>
             </motion.article>
           ))}

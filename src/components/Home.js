@@ -37,7 +37,7 @@ const Home = () => {
             <span className="eyebrow-location">INDIA / IST</span>
           </div>
 
-          <p className="text-1 hero-enter hero-enter-2">Hi, I'm Tanshi Khandelwal.</p>
+          <p className="text-1 hero-enter hero-enter-2">Hi, I'm Tanshi Khandelwal !</p>
 
           <h1 className="text-2 hero-enter hero-enter-3">
             I build software<br />
