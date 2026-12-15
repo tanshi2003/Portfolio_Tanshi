@@ -20,7 +20,11 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build portfolio
+        run: npm run build
+        env:
+          REACT_APP_PORTFOLIO_CHAT_ENDPOINT: https://wttaesvqoqwbnlcnwavz.supabase.co/functions/v1/portfolio-chat
+          REACT_APP_WHATSAPP_NUMBER: 917817822675
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
