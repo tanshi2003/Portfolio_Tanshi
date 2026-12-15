@@ -2029,3 +2029,69 @@ section[id] { scroll-margin-top:105px; }
   .console-float-two { right: 10px; bottom: -16px; }
   .console-body { padding: 20px 14px 23px; }
 }
+
+
+/* FINAL HOME HERO OVERRIDE: restore the original developer terminal.
+   Earlier experimental/portrait styles hid this panel with !important. */
+@media (min-width: 901px) {
+  .home .home-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr) !important;
+    align-items: center !important;
+    column-gap: clamp(38px, 5vw, 82px) !important;
+  }
+  .home .home-content {
+    max-width: 680px !important;
+    min-width: 0;
+  }
+  .home .hero-console {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 388px;
+    position: relative;
+  }
+  .home .home-grid,
+  .home .home-orbit,
+  .home .home-glow,
+  .home .console-float,
+  .home .home-meta,
+  .home .scroll-cue {
+    display: initial !important;
+  }
+  .home .home-grid,
+  .home .home-orbit,
+  .home .home-glow { pointer-events: none; }
+  .home .console-float { display: flex !important; }
+  .home .home-meta { display: flex !important; }
+  .home .scroll-cue { display: inline-flex !important; }
+  .home .hero-socials {
+    position: absolute !important;
+    right: 0;
+    bottom: -67px;
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+  .home .home-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 36px;
+  }
+  .home .hero-console {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    max-width: 620px;
+    min-height: 350px;
+    transform: none;
+  }
+  .home .console-float { display: flex !important; }
+}
+@media (max-width: 600px) {
+  .home .hero-console { min-height: 310px; }
+  .home .console-body { overflow-x: auto; }
+  .home .console-line { min-width: max-content; }
+}
