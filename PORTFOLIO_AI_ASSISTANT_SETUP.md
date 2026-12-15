@@ -1,41 +1,37 @@
 # Portfolio AI assistant setup
 
-The portfolio chat UI calls a Supabase Edge Function. The Gemini API key stays server-side and must never be added to React environment variables or committed to Git.
+The portfolio chat UI calls the dedicated Supabase Edge Function below. The Gemini API key stays server-side and is never added to React environment variables or committed to Git.
 
-## 1. Use a dedicated Supabase project
+## Supabase project
 
-Do not deploy this function into the Saffron & Stone Supabase project. Create or select a separate project for the portfolio assistant.
+- Project: `tanshi-portfolio-ai`
+- Project ref: `wttaesvqoqwbnlcnwavz`
+- Region: Mumbai (`ap-south-1`)
+- Edge Function: `portfolio-chat`
+- Function URL: https://wttaesvqoqwbnlcnwavz.supabase.co/functions/v1/portfolio-chat
 
-## 2. Configure the Gemini secret
+The function has been deployed and is active. It uses Gemini `gemini-2.5-flash` by default, limits message size and conversation history, includes basic per-instance rate limiting, and only exposes portfolio information.
 
-In the dedicated project's Supabase dashboard, open Edge Functions / Secrets and add:
+## Required one-time secret setup
+
+Open the [Edge Function secrets page](https://supabase.com/dashboard/project/wttaesvqoqwbnlcnwavz/functions/secrets) and add:
 
 - `GEMINI_API_KEY`: your Google AI Studio API key
-- `GEMINI_MODEL`: optional model override; defaults to `gemini-2.5-flash`
+- `GEMINI_MODEL`: optional; set to `gemini-2.5-flash` or another supported Gemini model
 
-Never put the Gemini key in `.env.local`, React code, GitHub Pages variables, or this repository.
+Save the secrets. Do not send the Gemini API key in this chat, put it in `.env.local`, React code, GitHub Actions, or this repository.
 
-## 3. Deploy the function
+Until `GEMINI_API_KEY` is configured, the function deliberately returns a setup message rather than exposing any key or failing silently.
 
-From the repository root, with the Supabase CLI installed and authenticated:
+## Frontend configuration
 
-```bash
-supabase link --project-ref YOUR_PORTFOLIO_PROJECT_REF
-supabase secrets set GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-supabase functions deploy portfolio-chat --no-verify-jwt
-```
+The GitHub Pages workflow now injects the public function URL and WhatsApp contact number during the React build. The local `.env.example` also contains the same values for local development.
 
-The function is public because recruiters visit the portfolio without signing in. It applies request-size limits and uses a fixed portfolio knowledge prompt. Add provider-side quotas and monitoring before sharing widely.
+- Chat endpoint: `https://wttaesvqoqwbnlcnwavz.supabase.co/functions/v1/portfolio-chat`
+- WhatsApp: `+91 7817822675`
 
-## 4. Configure the React build
+These are public configuration values, not secrets. The GitHub Actions workflow will rebuild the site on the next push.
 
-Copy `.env.example` to `.env.local` and set:
+## Security notes
 
-```env
-REACT_APP_PORTFOLIO_CHAT_ENDPOINT=https://YOUR_PORTFOLIO_PROJECT.supabase.co/functions/v1/portfolio-chat
-REACT_APP_WHATSAPP_NUMBER=91XXXXXXXXXX
-```
-
-The WhatsApp value is optional and must contain the public number with country code, digits only. The portfolio UI already includes email and LinkedIn links.
-
-For GitHub Pages, make `REACT_APP_PORTFOLIO_CHAT_ENDPOINT` and (optionally) `REACT_APP_WHATSAPP_NUMBER` available to the GitHub Actions build environment, then rebuild and deploy. These values are public URLs/contact details, not secrets.
+The function is public because portfolio visitors do not sign in. It validates request size, caps message/history length, uses a fixed portfolio knowledge prompt, and has basic in-memory per-instance rate limiting. Add provider-side Gemini quotas and monitor function usage before promoting the assistant widely. No Supabase service-role or secret key is placed in the browser.
