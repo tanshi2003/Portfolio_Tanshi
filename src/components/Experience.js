@@ -9,8 +9,8 @@ const experiences = [
 export default function Experience() {
  const trackRef=useRef(null);
  const [active,setActive]=useState(0);
- const scroll=(direction)=>{const el=trackRef.current;if(!el)return;const next=Math.max(0,Math.min(experiences.length-1,active+direction));setActive(next);el.scrollTo({left:next*el.clientWidth,behavior:'smooth'});};
- const onScroll=()=>{const el=trackRef.current;if(el)setActive(Math.round(el.scrollLeft/Math.max(1,el.clientWidth)));};
+ const scroll=(direction)=>{const el=trackRef.current;if(!el)return;const next=Math.max(0,Math.min(experiences.length-1,active+direction));setActive(next);el.scrollTo({left:el.children[next]?.offsetLeft-el.offsetLeft||0,behavior:'smooth'});};
+ const onScroll=()=>{const el=trackRef.current;if(el)setActive(Math.max(0,Math.min(experiences.length-1,Math.round(el.scrollLeft/Math.max(1,el.clientWidth+18)))));};
  return <section className="experience-v2 experience-carousel" id="experience">
   <div className="about-v2-shell">
    <header className="about-v2-experience-heading">
@@ -19,7 +19,7 @@ export default function Experience() {
    </header>
    <div className="experience-carousel-track" ref={trackRef} onScroll={onScroll} aria-label="Career experience carousel">
     {experiences.map((exp,index)=><article className="experience-slide" key={exp.index}>
-      <div className="experience-slide-brand"><div className={`experience-company-mark ${exp.markClass}`}>{exp.mark}</div><div><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.client&&<span className="experience-client">{exp.client}</span>}</div><time>{exp.duration}</time></div>
+      <div className="experience-slide-brand"><div className={`experience-company-mark ${exp.markClass}`}>{exp.mark}</div><div><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.client&&<span className="experience-client">{exp.client}</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
       <div className="experience-slide-content"><div><span className="experience-role-label">ROLE</span><h5>{exp.role}</h5><div className="experience-slide-tags">{exp.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div></div><ul>{exp.points.map(point=><li key={point}>{point}</li>)}</ul></div>
       <span className="experience-slide-watermark">0{index+1}</span>
     </article>)}
