@@ -3136,3 +3136,20 @@ section[id] { scroll-margin-top:105px; }
 }
 /* Keep swipe gestures available on the dialog while preserving vertical reading scroll. */
 .project-modal { touch-action:pan-y pinch-zoom; }
+
+
+/* Multi-role progression within the same Google / Qualitest employment entry. */
+.experience-role-timeline { display:grid;gap:25px; }
+.experience-role-entry { padding:0 0 22px;border-bottom:1px solid rgba(226,235,230,.12); }
+.experience-role-entry:last-child { padding-bottom:0;border-bottom:0; }
+.experience-role-entry-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px; }
+.experience-role-entry-heading h5 { margin:7px 0 0;max-width:480px;color:#edf3eb;font:600 clamp(21px,2.4vw,29px)/1.2 'Manrope',sans-serif;letter-spacing:-.04em; }
+.experience-role-entry-heading time { padding-top:2px;color:#9aa69b;font:10px 'DM Mono',monospace;white-space:nowrap; }
+.experience-role-entry ul { margin-top:15px; }
+.experience-client { display:inline-flex;align-items:center;gap:7px; }
+.experience-client img { width:16px;height:16px;object-fit:contain;border-radius:2px; }
+@media(max-width:600px) {
+ .experience-role-entry-heading { flex-direction:column;gap:5px; }
+ .experience-role-entry-heading time { white-space:normal; }
+ .experience-role-timeline { gap:21px; }
+}
