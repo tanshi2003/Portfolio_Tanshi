@@ -3526,3 +3526,97 @@ section[id] { scroll-margin-top:105px; }
 @media(max-width:380px) {
   .project-modal-actions { grid-template-columns:1fr !important; }
 }
+
+
+/* Final project-detail scrolling fix: keep the dialog within the viewport and scroll the copy column. */
+.project-modal-backdrop {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  padding:24px !important;
+  touch-action:auto !important;
+}
+.project-modal {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.45fr) minmax(340px,.85fr) !important;
+  grid-template-rows:minmax(0,1fr) !important;
+  width:min(1136px,100%) !important;
+  height:min(760px,calc(100dvh - 72px)) !important;
+  max-height:calc(100dvh - 72px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.project-modal-visual {
+  min-height:0 !important;
+  height:100% !important;
+  overflow:hidden !important;
+}
+.project-modal-visual img {
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+}
+.project-modal-body {
+  height:100% !important;
+  min-height:0 !important;
+  max-height:100% !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overscroll-behavior-y:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(182,243,107,.42) transparent;
+  padding:42px 34px 38px !important;
+}
+.project-modal-body::-webkit-scrollbar { width:6px; }
+.project-modal-body::-webkit-scrollbar-thumb { background:rgba(182,243,107,.35);border-radius:8px; }
+.project-modal-actions { margin:20px 0 24px !important; }
+.project-modal-grid { margin-top:22px !important;padding-top:20px !important; }
+@media(max-width:700px) {
+  .project-modal-backdrop {
+    align-items:flex-start !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+    padding: max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)) !important;
+  }
+  .project-modal {
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    height:calc(100dvh - max(20px,env(safe-area-inset-top)) - max(20px,env(safe-area-inset-bottom))) !important;
+    max-height:none !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .project-modal-visual {
+    flex:0 0 clamp(155px,27dvh,230px) !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:12px !important;
+    border-right:0 !important;
+    border-bottom:1px solid #28332c !important;
+  }
+  .project-modal-visual img {
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+  }
+  .project-modal-body {
+    flex:1 1 0 !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:24px 18px 30px !important;
+    -webkit-overflow-scrolling:touch !important;
+    touch-action:pan-y !important;
+  }
+  .project-modal-body * { touch-action:pan-y !important; }
+  .project-modal-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
