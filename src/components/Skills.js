@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   FaReact, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaPython, FaBrain,
   FaRobot, FaGitAlt, FaTerminal, FaNetworkWired, FaChartLine, FaCode,
-  FaDatabase, FaProjectDiagram, FaMobileAlt, FaFilm
+  FaProjectDiagram, FaMobileAlt, FaFilm
 } from 'react-icons/fa';
 import {
   SiNextdotjs, SiDjango, SiCplusplus, SiScikitlearn, SiGithub, SiMysql,
