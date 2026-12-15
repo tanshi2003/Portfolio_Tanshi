@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaCode, FaDiagramProject, FaWandMagicSparkles, FaArrowUpRightFromSquare, FaChevronDown } from 'react-icons/fa6';
+import { FaCode, FaDiagramProject, FaWandMagicSparkles, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 
 const services = [
  { icon:<FaCode/>, slug:'web', title:'Full-stack product development', short:'From polished interfaces to dependable APIs, I build complete web experiences that solve practical problems.', detail:'I work across frontend architecture, backend services, database integration, authentication, responsive UI, and deployment. The goal is a product that feels cohesive from the first click to the last API response.', tags:['React','Next.js','Node.js','FastAPI'] },
