@@ -1,0 +1,75 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { FaArrowUp, FaRobot, FaXmark, FaLinkedinIn, FaEnvelope, FaWhatsapp, FaRegMessage } from 'react-icons/fa6';
+
+const CHAT_ENDPOINT = process.env.REACT_APP_PORTFOLIO_CHAT_ENDPOINT;
+const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER;
+const LINKEDIN_URL = 'https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209';
+const EMAIL = 'tanshikhandelwal03@gmail.com';
+
+const starterPrompts = [
+  'Tell me about Tanshi’s engineering experience.',
+  'Which AI and full-stack projects has she built?',
+  'What technologies does she work with?',
+];
+
+export default function PortfolioAssistant() {
+  const [open,setOpen] = useState(false);
+  const [input,setInput] = useState('');
+  const [busy,setBusy] = useState(false);
+  const [messages,setMessages] = useState([{role:'assistant',content:"Hi! I'm Tanshi's AI portfolio assistant. Ask me about her experience, projects, engineering skills, or the kind of problems she enjoys solving. You can write in your preferred language."}]);
+  const endRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => { if(open) { endRef.current?.scrollIntoView({behavior:'smooth'}); inputRef.current?.focus(); } },[open,messages,busy]);
+
+  const send = async (value=input) => {
+    const message=value.trim();
+    if(!message || busy) return;
+    const next=[...messages,{role:'user',content:message}];
+    setMessages(next);
+    setInput('');
+    if(!CHAT_ENDPOINT) {
+      setMessages([...next,{role:'assistant',content:'The AI service is not connected yet. Please use the direct contact links below for now.'}]);
+      return;
+    }
+    setBusy(true);
+    try {
+      const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:messages.filter(item=>item.role==='user'||item.role==='assistant').slice(-10).map(({role,content})=>({role,content}))})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||'The assistant could not respond.');
+      setMessages(current=>[...current,{role:'assistant',content:data.reply||'I could not form a response just now. Please try again.'}]);
+    } catch(error) {
+      setMessages(current=>[...current,{role:'assistant',content:error.message||'Connection issue. Please try again in a moment.'}]);
+    } finally { setBusy(false); }
+  };
+
+  return <div className="portfolio-assistant">
+    {open&&<section className="portfolio-chat-panel" role="dialog" aria-label="Tanshi's AI portfolio assistant">
+      <header className="portfolio-chat-header">
+        <div className="portfolio-chat-avatar"><FaRobot/></div>
+        <div><strong>Portfolio assistant</strong><span><i/> AI-powered · Multilingual</span></div>
+        <button type="button" onClick={()=>setOpen(false)} aria-label="Close assistant"><FaXmark/></button>
+      </header>
+      <div className="portfolio-chat-context"><span>ASK ABOUT</span><b>Experience</b><b>Projects</b><b>Tech stack</b><b>Collaboration</b></div>
+      <div className="portfolio-chat-messages" aria-live="polite">
+        {messages.map((item,index)=><div className={`portfolio-chat-message ${item.role}`} key={index}><span>{item.role==='assistant'?'AI':'YOU'}</span><p>{item.content}</p></div>)}
+        {busy&&<div className="portfolio-chat-message assistant"><span>AI</span><p className="portfolio-chat-typing">Thinking<span>.</span><span>.</span><span>.</span></p></div>}
+        {messages.length===1&&<div className="portfolio-chat-prompts">{starterPrompts.map(prompt=><button type="button" key={prompt} onClick={()=>send(prompt)}>{prompt}<b>↗</b></button>)}</div>}
+        <div ref={endRef}/>
+      </div>
+      <form className="portfolio-chat-form" onSubmit={event=>{event.preventDefault();send();}}>
+        <input ref={inputRef} value={input} onChange={event=>setInput(event.target.value)} placeholder="Ask me anything..." aria-label="Ask the portfolio assistant" maxLength={2000}/>
+        <button type="submit" disabled={!input.trim()||busy} aria-label="Send message"><FaArrowUp/></button>
+      </form>
+      <footer className="portfolio-chat-contact">
+        <span>WANT TO CONNECT?</span>
+        <a href={`mailto:${EMAIL}`} aria-label="Email Tanshi"><FaEnvelope/> Email</a>
+        <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="Connect on LinkedIn"><FaLinkedinIn/> LinkedIn</a>
+        {WHATSAPP_NUMBER&&<a href={`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><FaWhatsapp/> WhatsApp</a>}
+      </footer>
+    </section>}
+    <button type="button" className={`portfolio-chat-launcher ${open?'is-open':''}`} onClick={()=>setOpen(!open)} aria-label={open?'Close AI assistant':'Chat with Tanshi’s AI assistant'} aria-expanded={open}>
+      {open?<FaXmark/>:<><FaRegMessage/><span>Ask my AI</span><i/></>}
+    </button>
+  </div>;
+}
