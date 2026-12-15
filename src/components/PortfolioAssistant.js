@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FaArrowUp, FaRobot, FaXmark, FaLinkedinIn, FaEnvelope, FaWhatsapp, FaRegMessage } from 'react-icons/fa6';
 
 const CHAT_ENDPOINT = process.env.REACT_APP_PORTFOLIO_CHAT_ENDPOINT;
-const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER;
+const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '917817822675';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209';
 const EMAIL = 'tanshikhandelwal03@gmail.com';
 
