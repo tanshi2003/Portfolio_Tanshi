@@ -2643,3 +2643,25 @@ section[id] { scroll-margin-top:105px; }
   .skills-cinematic-stats span { font-size: 7px !important; }
   .project-modal-backdrop { padding-left: 8px !important; padding-right: 8px !important; }
 }
+
+
+/* Interaction and overflow fixes for experience cards and touch-scrolling project details */
+.experience-carousel, .experience-carousel .about-v2-shell { width:100%; max-width:100%; min-width:0; box-sizing:border-box; }
+.experience-carousel-track { width:100%; max-width:100%; min-width:0; overflow-x:auto; overflow-y:hidden; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
+.experience-slide { box-sizing:border-box; width:100%; max-width:100%; min-width:0; flex:0 0 100%; }
+.experience-slide-brand, .experience-company-heading, .experience-slide-content, .experience-slide-content > *, .experience-slide-content li { min-width:0; }
+.experience-slide-content li { overflow-wrap:anywhere; }
+.experience-slide-brand time { flex:0 0 auto; }
+.project-modal-backdrop { overflow-y:auto; overscroll-behavior-y:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+.project-modal { display:flex; flex-direction:row; min-height:0; overflow:hidden; touch-action:pan-y; }
+.project-modal-body { flex:1 1 50%; min-height:0; min-width:0; overflow-y:auto; overscroll-behavior-y:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+@media (max-width:700px) {
+  .experience-carousel .about-v2-shell { width:calc(100% - 36px); margin-left:auto; margin-right:auto; }
+  .experience-slide { flex-basis:100%; }
+  .experience-slide-brand { align-items:flex-start; flex-wrap:wrap; }
+  .experience-slide-brand time { margin-left:0; width:100%; }
+  .experience-slide-content { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; }
+  .project-modal { flex-direction:column !important; }
+  .project-modal-body { flex:1 1 auto !important; width:100% !important; max-height:calc(100svh - 34svh) !important; overflow-y:auto !important; touch-action:pan-y !important; -webkit-overflow-scrolling:touch !important; }
+  .project-modal-backdrop { align-items:flex-start !important; overflow-y:auto !important; }
+}
