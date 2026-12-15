@@ -230,7 +230,7 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
     <motion.article
       key={project.title}
       layout
-      className="project-card"
+      id={`project-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`} className="project-card"
       initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -286,7 +286,7 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
         )}
 
         {!activeTech && activeFilter === 'All' && featured && (
-          <motion.article className="project-feature" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
+          <motion.article id="project-saffron-stone" className="project-feature" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
             <button type="button" className="project-feature-image" onClick={() => openProject(featured)} aria-label={`Open ${featured.title} details`}>
               <img src={featured.image} alt={`${featured.title} preview`} loading="lazy" />
               <span className="project-feature-arrow">↗</span>
