@@ -101,11 +101,7 @@ const Home = () => {
         </aside>
 
         <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><FaArrowDown /></a>
-        <div className="hero-socials">
-          <a href="https://github.com/tanshi2003" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
-          <a href="https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
-        </div>
-      </div>
+             </div>
     </section>
   );
 };
