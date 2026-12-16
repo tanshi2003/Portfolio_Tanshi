@@ -3652,3 +3652,61 @@ section[id] { scroll-margin-top:105px; }
     grid-template-columns:minmax(0,1fr) !important;
   }
 }
+
+
+/* Experience cards: keep each employer's content directly beneath its own header.
+   The second card has fewer role entries, so space-between was creating a large empty band. */
+.experience-carousel .experience-carousel-track {
+  align-items: flex-start !important;
+}
+.experience-carousel .experience-slide {
+  align-self: flex-start !important;
+  height: auto !important;
+  min-height: 340px !important;
+  justify-content: flex-start !important;
+  gap: clamp(26px, 3vw, 38px) !important;
+}
+.experience-carousel .experience-slide-content {
+  margin-top: 0 !important;
+}
+@media (max-width: 700px) {
+  .experience-carousel .experience-slide {
+    min-height: 0 !important;
+    height: auto !important;
+    gap: 24px !important;
+    padding: 22px 18px 26px !important;
+  }
+  .experience-carousel .experience-slide-brand {
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding-bottom: 18px !important;
+  }
+  .experience-carousel .experience-company-heading {
+    flex: 1 1 calc(100% - 132px) !important;
+    min-width: 0 !important;
+  }
+  .experience-carousel .experience-company-heading h4 {
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .experience-carousel .experience-slide-brand > time {
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+  }
+  .experience-carousel .experience-slide-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+  .experience-carousel .experience-role-timeline {
+    padding-left: 24px !important;
+  }
+  .experience-carousel .experience-role-entry:before {
+    left: -23px !important;
+  }
+  .experience-carousel .experience-role-timeline:before {
+    left: 5px !important;
+  }
+}
