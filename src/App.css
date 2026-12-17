@@ -3792,3 +3792,105 @@ section[id] { scroll-margin-top:105px; }
   .skills-mosaic-row.row-2 .skills-mosaic-track { animation-duration:23s !important; }
   .skills-mosaic-row.row-3 .skills-mosaic-track { animation-duration:22s !important; }
 }
+
+
+/* Final assistant polish: calmer header hierarchy and a contained voice-status row. */
+.portfolio-chat-panel > .portfolio-chat-header {
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  min-height:76px !important;
+  padding:15px 18px !important;
+  background:linear-gradient(110deg,rgba(182,243,107,.055),transparent 62%);
+  border-bottom:1px solid rgba(226,235,230,.12) !important;
+}
+.portfolio-chat-panel .portfolio-chat-avatar {
+  flex:0 0 42px !important;
+  width:42px !important;
+  height:42px !important;
+  border-radius:13px !important;
+  font-size:17px !important;
+  box-shadow:inset 0 0 18px rgba(182,243,107,.045);
+}
+.portfolio-chat-panel .portfolio-chat-header > div:nth-child(2) {
+  min-width:0;
+  display:flex !important;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px !important;
+}
+.portfolio-chat-panel .portfolio-chat-header strong {
+  display:block;
+  color:#f1f5ef !important;
+  font-size:14px !important;
+  line-height:1.25 !important;
+  letter-spacing:-.035em !important;
+}
+.portfolio-chat-panel .portfolio-chat-header span {
+  display:flex !important;
+  align-items:center;
+  gap:7px;
+  color:#9ba89c !important;
+  font:10px/1.3 'DM Mono',monospace !important;
+  letter-spacing:.025em !important;
+}
+.portfolio-chat-panel .portfolio-chat-header span i {
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+}
+.portfolio-chat-panel .portfolio-chat-header > button {
+  flex:0 0 36px;
+  width:36px !important;
+  height:36px !important;
+  margin-left:auto;
+}
+.portfolio-chat-panel .portfolio-chat-voice-status {
+  display:flex !important;
+  align-items:center;
+  gap:8px;
+  min-height:31px;
+  margin:0 16px 9px !important;
+  padding:7px 10px !important;
+  border:1px solid rgba(182,243,107,.13);
+  border-radius:8px;
+  background:rgba(182,243,107,.045);
+  color:#aebcae !important;
+  font:10px/1.45 'DM Mono',monospace !important;
+  letter-spacing:.01em;
+}
+.portfolio-chat-panel .portfolio-chat-voice-status::before {
+  content:"";
+  flex:0 0 6px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#b6f36b;
+  box-shadow:0 0 8px rgba(182,243,107,.45);
+}
+.portfolio-chat-panel > .portfolio-chat-contact {
+  padding-top:10px !important;
+  border-top:1px solid rgba(226,235,230,.08);
+}
+.portfolio-assistant > .portfolio-chat-launcher {
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
+}
+.portfolio-assistant > .portfolio-chat-launcher:active { cursor:grabbing; }
+.portfolio-assistant .portfolio-chat-header { touch-action:none; }
+@media(max-width:700px) {
+  .portfolio-chat-panel > .portfolio-chat-header {
+    min-height:70px !important;
+    padding:13px 14px !important;
+  }
+  .portfolio-chat-panel .portfolio-chat-header strong { font-size:13px !important; }
+  .portfolio-chat-panel .portfolio-chat-header span { font-size:9px !important; }
+  .portfolio-chat-panel .portfolio-chat-voice-status {
+    margin:0 12px 8px !important;
+    min-height:29px;
+    font-size:9px !important;
+  }
+}
