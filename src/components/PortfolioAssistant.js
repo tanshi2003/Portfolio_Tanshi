@@ -71,7 +71,7 @@ export default function PortfolioAssistant() {
   const endRef = useRef(null);
   const inputRef = useRef(null);
   const beginDrag = (event) => {
-    if (event.target.closest('button, a, input')) return;
+    if (event.target.closest('button, a, input') && event.target !== event.currentTarget) return;
     dragRef.current = {active:true,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,moved:false};
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
