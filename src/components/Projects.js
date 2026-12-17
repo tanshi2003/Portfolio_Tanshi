@@ -108,15 +108,16 @@ const projects = [
   {
     number: '07',
     category: 'Full Stack',
-    title: 'Hotel Management System',
-    short: 'A management dashboard for bookings, rooms, and hotel operations.',
-    description: 'A Django application for managing hotel bookings, staff, and rooms.',
+    tags: ['AI'],
+    title: 'Haven | Hotel Management System',
+    short: 'A hotel discovery and reservation platform with staff operations and a Gemini-powered travel assistant.',
+    description: 'A full-stack hotel platform for room discovery, availability, reservations, and hotel operations.',
     image: `${process.env.PUBLIC_URL}/images/work-7.png`,
-    stack: ['Python', 'Django', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'SQLite'],
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Django 5.2', 'Python', 'PostgreSQL', 'SQLite', 'Gemini API', 'GitHub Pages', 'GitHub Actions'],
     github: 'https://github.com/tanshi2003/Hotel-Management-System',
     demo: 'https://tanshi2003.github.io/Hotel-Management-System/',
-    overview: 'A hotel operations app for coordinating rooms, bookings, and day-to-day management.',
-    contribution: 'Implemented core booking and hotel data workflows across the Django application.',
+    overview: 'Haven is a hotel discovery, room reservation, and hotel-operations platform. Guests can browse live room inventory, filter room types, check date availability, review rates and amenities, submit reservation requests, and look up bookings. Separate employee and administrator portals support operational dashboards, reservation status updates, room management, and nightly-rate changes. Voyage AI, powered by Gemini on the Django backend, helps guests with room guidance and trip planning. Reservation requests are not payment confirmations, and online payment processing is not implemented.',
+    contribution: 'Built a statically exported Next.js 15 frontend with React 19 and TypeScript, backed by a Django 5.2 API and PostgreSQL database. Developed guest booking and reservation lookup flows, role-separated staff and administrator experiences, dashboard metrics, room and rate management, and the Voyage AI chat integration. Configured GitHub Actions to build and deploy the frontend to GitHub Pages while keeping API and Gemini credentials on the backend.',
   },
   {
     number: '08',
@@ -190,7 +191,7 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
     }
     return activeFilter === 'All'
       ? projects
-      : projects.filter((project) => project.category === activeFilter);
+      : projects.filter((project) => project.category === activeFilter || (activeFilter === 'AI' && project.tags?.includes('AI')));
   }, [activeFilter, activeTech]);
 
   useEffect(() => {
