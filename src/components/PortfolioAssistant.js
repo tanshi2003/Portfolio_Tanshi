@@ -75,6 +75,10 @@ export default function PortfolioAssistant() {
     dragRef.current = {active:true,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,moved:false};
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
+  const beginLauncherDrag = (event) => {
+    dragRef.current = {active:true,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,moved:false};
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
   const moveDrag = (event) => {
     if (!dragRef.current.active) return;
     const dx=event.clientX-dragRef.current.startX, dy=event.clientY-dragRef.current.startY;
@@ -157,7 +161,7 @@ export default function PortfolioAssistant() {
         {WHATSAPP_NUMBER&&<a href={`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><FaWhatsapp/> WhatsApp</a>}
       </footer>
     </section>}
-    <button type="button" className={`portfolio-chat-launcher ${open?'is-open':''}`} onPointerDown={beginDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClick={toggleAssistant} aria-label={open?'Close AI assistant':'Chat with Tanshi’s AI assistant'} aria-expanded={open}>
+    <button type="button" className={`portfolio-chat-launcher ${open?'is-open':''}`} onPointerDown={beginLauncherDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClick={toggleAssistant} aria-label={open?'Close AI assistant':'Chat with Tanshi’s AI assistant'} aria-expanded={open}>
       {open?<FaXmark/>:<><FaRegMessage/><span>Ask my AI</span><i/></>}
     </button>
   </div>;
