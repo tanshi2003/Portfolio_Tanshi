@@ -10,18 +10,14 @@ import {
 import './HomeCinematic.css';
 
 const greetings = [
-  'Hello', 'Hola', 'Bonjour', 'Ciao', 'Olá', 'Hallo', 'こんにちは', '안녕하세요',
-  '你好', 'வணக்கம்', 'নমস্কার', 'नमस्ते', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'مرحبا', 'שלום',
-  'Привет', 'გამარჯობა', 'Բարեւ', 'Merhaba', 'สวัสดี', 'Xin chào', 'Сәлем',
-  'નમસ્તે', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'నమస్కారం', 'Ahoj', 'Dobrý deň',
+  'Hello', 'Hola', 'Bonjour', 'Ciao', 'Olá', 'Hallo', 'Xin chào', 'Ahoj', 'Dobrý deň',
   'Cześć', 'Dzień dobry', 'Здравей', 'Здраво', 'Bună', 'Salut', 'Tere',
   'Sveiki', 'Labas', 'Moikka', 'Hei', 'Halló', 'Sawubona', 'Molo', 'Jambo',
   'Habari', 'Ẹ káàbọ̀', 'Sannu', 'Mbote', 'Moni', 'Kedu', 'Nnọọ', 'Akwaba',
   'Bula', 'Kia ora', 'Mālō e lelei', 'Talofa', 'Ia orana', 'Kamusta',
-  'Mabuhay', 'Selamat', 'Halo', 'Yassas', 'γεια σου', 'Salam', 'Szia',
+  'Mabuhay', 'Selamat', 'Halo', 'Yassas', 'Salam', 'Szia',
   'Jó napot', 'Witaj', 'Pozdrav', 'Bok', 'Dobar dan', 'God dag', 'Hej',
-  'Guten Tag', 'Goedendag', 'Welkom', 'Добрий день', 'Вітаю', 'أهلاً',
-  'السلام عليكم', 'Selamat datang', 'Wilujeng'
+  'Guten Tag', 'Goedendag', 'Welkom'
 ];
 
 const Home = () => {
