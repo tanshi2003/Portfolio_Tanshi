@@ -113,11 +113,11 @@ const projects = [
     short: 'A hotel booking platform with room discovery, reservations, staff tools, and a Gemini-powered AI concierge.',
     description: 'A full-stack hotel booking and operations platform with an AI travel concierge.',
     image: `${process.env.PUBLIC_URL}/images/work-7.png`,
-    stack: ['Next.js 15', 'React 19', 'TypeScript', 'CSS', 'Google Fonts', 'Lucide React', 'Python', 'Django 5.2', 'PostgreSQL', 'SQLite', 'Gemini API', 'Gunicorn', 'WhiteNoise', 'GitHub Pages', 'GitHub Actions'],
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'CSS', 'Google Fonts', 'Lucide React', 'Python', 'Django 5.2', 'PostgreSQL', 'SQLite', 'Gemini API', 'Gunicorn', 'WhiteNoise'],
     github: 'https://github.com/tanshi2003/Hotel-Management-System',
     demo: 'https://tanshi2003.github.io/Hotel-Management-System/',
     overview: 'A hotel booking platform with room discovery, date-based availability, reservation tracking, and separate staff and admin dashboards. Voyage AI provides Gemini-powered booking guidance and travel suggestions. Online payments are not implemented.',
-    contribution: 'Built a statically exported Next.js 15 frontend with React 19, TypeScript, responsive CSS, Google Fonts, and Lucide React, backed by a Django 5.2 API and PostgreSQL database. Developed guest registration and sign-in, room discovery and photo galleries, date-based availability, reservation submission and lookup, customer booking history, employee operations, and a separate administrator portal. Integrated Voyage AI using Gemini server-side, with fast local responses for common booking questions and generated answers for more complex requests. Configured Gunicorn and WhiteNoise for production serving and GitHub Actions for GitHub Pages deployment, keeping database credentials and AI keys on the backend.',
+    contribution: 'Built the Next.js frontend and Django API, including guest accounts, room galleries, availability checks, booking workflows, and staff/admin tools. Integrated Voyage AI with Gemini and deployed the frontend through GitHub Pages.',
   },
   {
     number: '08',
