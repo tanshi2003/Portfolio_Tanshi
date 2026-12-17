@@ -48,7 +48,7 @@ export default function Navbar() {
 
   return (
     <header className={`navbar navbar-centered ${isSticky ? 'sticky' : ''} ${isMenuActive ? 'menu-open' : ''}`}>
-      <Link className="navbar-brand-mark" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); }} aria-label="Tanshi Khandelwal home">
+      <Link className="navbar-brand-mark" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); window.dispatchEvent(new Event('portfolio:home')); }} aria-label="Tanshi Khandelwal home">
         <span className="brand-monogram">T<span>.</span>K</span>
         <span className="brand-caption">TANSHI KHANDELWAL</span>
       </Link>
@@ -56,7 +56,7 @@ export default function Navbar() {
         <ul className={`menu menu-centered ${isMenuActive ? 'active' : ''}`}>
           {links.map(([label, id], index) => (
             <li key={id}>
-              <Link className={active === id ? 'active' : ''} to={`/#${id}`} smooth scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })} onClick={() => { setMenuActive(false); setActive(id); }}>
+              <Link className={active === id ? 'active' : ''} to={`/#${id}`} smooth scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })} onClick={() => { setMenuActive(false); setActive(id); if (id === 'home') window.dispatchEvent(new Event('portfolio:home')); }}>
                 <span>{label}</span>
               </Link>
             </li>
