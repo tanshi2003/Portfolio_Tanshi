@@ -16,6 +16,7 @@ const profileFacts = [
 const stats = [
   { value: '10', label: 'Projects showcased' },
   { value: '2025', label: 'B.Tech graduate' },
+  { value: '41', label: 'Technologies known' },
   { value: '03', label: 'Core focus areas' },
 ];
 

@@ -1780,7 +1780,7 @@ section[id] { scroll-margin-top:105px; }
 .about-v2-description { max-width: 690px; margin: 22px 0 0; color: #9ba69d; font-size: 14px; line-height: 1.95; }
 .about-v2-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 28px;
 }

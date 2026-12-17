@@ -162,7 +162,7 @@ export default function PortfolioAssistant() {
       </footer>
     </section>}
     <button type="button" className={`portfolio-chat-launcher ${open?'is-open':''}`} onPointerDown={beginLauncherDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClick={toggleAssistant} aria-label={open?'Close AI assistant':'Chat with Tanshi’s AI assistant'} aria-expanded={open}>
-      {open?<FaXmark/>:<><FaRegMessage/><span>Ask my AI</span><i/></>}
+      {open?<FaXmark/>:<><FaRegMessage/><span>Chat</span></>}
     </button>
   </div>;
 }
