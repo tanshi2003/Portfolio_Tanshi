@@ -13,9 +13,9 @@ import {
 
 // Counts are calculated against the stack tags in Projects.js (10 showcased projects).
 const projectLinkedTechs = {
-  React: 2, 'React Native': 1, Expo: 1, 'Next.js': 1, HTML5: 6, CSS3: 6,
+  React: 1, 'React Native': 1, Expo: 1, 'Next.js': 1, HTML5: 6, CSS3: 6,
   JavaScript: 7, TypeScript: 1, 'Tailwind CSS': 0, 'Node.js': 2, Express: 2,
-  Python: 6, Django: 3, FastAPI: 1, MySQL: 2, PostgreSQL: 2, SQLite: 3,
+  Python: 5, Django: 2, FastAPI: 1, MySQL: 2, PostgreSQL: 2, SQLite: 2,
   Supabase: 1, Redis: 0, 'REST APIs': 1, C: 0, 'C++': 1,
   spaCy: 0, NLTK: 0, 'scikit-learn': 0, 'Gemini API': 3, RAG: 0,
   LangChain: 0, LangGraph: 0, 'LLM Evaluation': 0, Streamlit: 1,
