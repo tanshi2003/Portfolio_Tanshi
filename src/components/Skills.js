@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   FaReact, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaPython, FaBrain,
   FaRobot, FaGitAlt, FaTerminal, FaNetworkWired, FaChartLine, FaCode,
-  FaProjectDiagram, FaMobileAlt, FaFilm
+  FaProjectDiagram, FaMobileAlt, FaFilm, FaFont, FaServer
 } from 'react-icons/fa';
 import {
   SiNextdotjs, SiDjango, SiCplusplus, SiScikitlearn, SiGithub, SiMysql,
@@ -13,13 +13,13 @@ import {
 
 // Counts are calculated against the stack tags in Projects.js (10 showcased projects).
 const projectLinkedTechs = {
-  React: 1, 'React Native': 1, Expo: 1, 'Next.js': 1, HTML5: 6, CSS3: 6,
+  React: 1, 'React Native': 1, Expo: 1, 'Next.js': 1, HTML5: 6, CSS3: 7,
   JavaScript: 7, TypeScript: 1, 'Tailwind CSS': 0, 'Node.js': 2, Express: 2,
   Python: 5, Django: 2, FastAPI: 1, MySQL: 2, PostgreSQL: 2, SQLite: 2,
   Supabase: 1, Redis: 0, 'REST APIs': 1, C: 0, 'C++': 1,
   spaCy: 0, NLTK: 0, 'scikit-learn': 0, 'Gemini API': 3, RAG: 0,
   LangChain: 0, LangGraph: 0, 'LLM Evaluation': 0, Streamlit: 1,
-  'Power BI': 0, Git: 0, GitHub: 0, 'GitHub Actions': 1, 'CI/CD': 1, 'VS Code': 0,
+  'Power BI': 0, Git: 0, GitHub: 0, 'GitHub Actions': 1, 'CI/CD': 1, 'VS Code': 0, 'Google Fonts': 1, 'Lucide React': 1, Gunicorn: 1, WhiteNoise: 1,
   FFmpeg: 1, 'Socket.io': 1, 'Google Apps Script': 0,
 };
 
@@ -40,7 +40,7 @@ const groups = [
     ['Gemini API',<FaRobot/>],['RAG',<FaBrain/>],['LangChain',<FaProjectDiagram/>],['LangGraph',<FaProjectDiagram/>],
     ['LLM Evaluation',<FaBrain/>],['spaCy',<FaBrain/>],['NLTK',<FaBrain/>],['scikit-learn',<SiScikitlearn/>],
     ['Streamlit',<SiStreamlit/>],['Power BI',<FaChartLine/>],['FFmpeg',<FaFilm/>],['Git',<FaGitAlt/>],
-    ['GitHub',<SiGithub/>],['GitHub Actions',<FaProjectDiagram/>],['CI/CD',<FaNetworkWired/>],['VS Code',<FaTerminal/>],['Google Apps Script',<SiGoogle/>],
+    ['GitHub',<SiGithub/>],['GitHub Actions',<FaProjectDiagram/>],['CI/CD',<FaNetworkWired/>],['VS Code',<FaTerminal/>],['Google Apps Script',<SiGoogle/>],['Google Fonts',<FaFont/>],['Lucide React',<FaCode/>],['Gunicorn',<FaServer/>],['WhiteNoise',<FaServer/>],
   ]},
 ];
 
