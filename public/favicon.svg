@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0b0d0f"/>
-  <path d="M12 17h24M24 17v32M37 49l12-32h5L42 49" fill="none" stroke="#f0f4ef" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="49" cy="49" r="3.2" fill="#b6f36b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TK">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17232a"/>
+      <stop offset="1" stop-color="#080d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M8 12h48" stroke="#b6f36b" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+  <text x="8" y="46" fill="#f4f7f2" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-3">T</text>
+  <text x="29" y="46" fill="#b6f36b" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-3">K</text>
+  <circle cx="53" cy="52" r="3" fill="#b6f36b"/>
 </svg>
