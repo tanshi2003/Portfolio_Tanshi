@@ -14,10 +14,10 @@ const profileFacts = [
 ];
 
 const stats = [
-  { value: '10', label: 'Projects showcased' },
-  { value: '2025', label: 'B.Tech graduate' },
-  { value: '41', label: 'Technologies known' },
-  { value: '03', label: 'Core focus areas' },
+  { value: '10', label: 'Projects showcased', href: '#projects', hint: 'Explore selected work' },
+  { value: '2025', label: 'B.Tech graduate', href: '#experience', hint: 'View education & experience' },
+  { value: '41', label: 'Technologies known', href: '#skills', hint: 'Explore the tech stack' },
+  { value: '03', label: 'Core focus areas', href: '#services', hint: 'Explore core services' },
 ];
 
 export default function About() {
@@ -53,10 +53,11 @@ export default function About() {
             <p className="about-v2-description">I enjoy taking an idea from a rough sketch to a working product. I build web applications, explore AI-powered solutions, and create practical automations that make complex workflows simpler.</p>
             <div className="about-v2-stats" aria-label="At a glance">
               {stats.map((stat) => (
-                <div className="about-v2-stat" key={stat.label}>
+                <a className="about-v2-stat about-v2-stat-link" href={stat.href} key={stat.label} aria-label={stat.label + '. ' + stat.hint}>
                   <b>{stat.value}</b>
                   <span>{stat.label}</span>
-                </div>
+                  <small>{stat.hint} <FaArrowUpRightFromSquare aria-hidden="true" /></small>
+                </a>
               ))}
             </div>
             <div className="about-v2-actions">
