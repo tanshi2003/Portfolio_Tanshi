@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
-const filters = ['All', 'Frontend', 'Backend', 'Full Stack', 'AI'];
+const filters = ['All', 'Frontend', 'Full Stack', 'AI'];
 
 const projects = [
   {
