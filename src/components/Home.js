@@ -55,8 +55,8 @@ const Home = () => {
             <figcaption><span>02 / AI TOOLING</span><b>FrameCheck</b></figcaption>
           </figure>
           <figure className="hc-shot hc-shot-bottom">
-            <img src={`${process.env.PUBLIC_URL}/images/work-9.png`} alt="TeleCRM project preview" />
-            <figcaption><span>03 / FULL STACK</span><b>TeleCRM</b></figcaption>
+            <img src={`${process.env.PUBLIC_URL}/images/work-7.png`} alt="Sunset Point Hotel platform preview" />
+            <figcaption><span>03 / FULL STACK + AI</span><b>Sunset Point Hotel</b></figcaption>
           </figure>
           <div className="hc-stamp"><span>BUILD</span><b>✳</b><span>WITH INTENT</span></div>
         </div>
