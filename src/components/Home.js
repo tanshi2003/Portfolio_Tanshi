@@ -26,16 +26,13 @@ const Home = () => {
       <div className="hc-grain" aria-hidden="true" />
       <div className="hc-orb hc-orb-one" aria-hidden="true" />
       <div className="hc-orb hc-orb-two" aria-hidden="true" />
-      <div className="hc-topline">
-        <span><i /> AVAILABLE FOR GOOD IDEAS</span>
-        <span>DELHI · INDIA <b> / </b> 28°36'N</span>
-      </div>
+    
 
       <div className="hc-editorial max-width">
         <div className="hc-copy">
-          <p className="hc-kicker"><span>01</span> SOFTWARE ENGINEER · AI BUILDER</p>
-          <p className="hc-hello">Hello, I'm Tanshi.</p>
-          <h1>Ideas into<br /><em>experiences.</em></h1>
+          <p className="hc-kicker"> SOFTWARE ENGINEER · AI BUILDER</p>
+          <p className="hc-hello">Hello, I'm Tanshi Khandelwal !</p>
+          <h1>Ideas into<br /><em>experiences</em></h1>
           <p className="hc-description">I build thoughtful digital products, full-stack applications and AI-powered workflows. From the first sketch to the final deploy, I like making complex things feel simple.</p>
           <div className="hc-speciality"><span>FOCUSING ON</span><b ref={typedRef} /></div>
           <div className="hc-actions">

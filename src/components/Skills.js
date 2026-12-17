@@ -80,7 +80,7 @@ export default function Skills({ onSelectTech }) {
         <header className="skills-heading skills-cinematic-heading">
           <div className="skills-heading-copy">
             <span className="skills-kicker">THE TOOLKIT / WHAT I BUILD WITH</span>
-            <h2 className="skills-title">A stack in <em>motion.</em></h2>
+            <h2 className="skills-title">A stack in <em>motion...</em></h2>
             <p>A living map of the technologies behind my work. Select any active tile to explore the projects built with it.</p>
           </div>
           <div className="skills-cinematic-stats">
