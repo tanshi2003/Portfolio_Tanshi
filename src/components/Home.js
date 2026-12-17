@@ -1,10 +1,50 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Typed from 'typed.js';
 import { FaArrowUpRightFromSquare, FaArrowDown, FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import './HomeCinematic.css';
 
+const greetings = [
+  'Hello', 'Hola', 'Bonjour', 'Ciao', 'Olá', 'Hallo', 'こんにちは', '안녕하세요',
+  '你好', 'வணக்கம்', 'নমস্কার', 'नमस्ते', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'مرحبا', 'שלום',
+  'Привет', 'გამარჯობა', 'Բարեւ', 'Merhaba', 'สวัสดี', 'Xin chào', 'Сәлем',
+  'નમસ્તે', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'నమస్కారం', 'Ahoj', 'Dobrý deň',
+  'Cześć', 'Dzień dobry', 'Здравей', 'Здраво', 'Bună', 'Salut', 'Tere',
+  'Sveiki', 'Labas', 'Moikka', 'Hei', 'Halló', 'Sawubona', 'Molo', 'Jambo',
+  'Habari', 'Ẹ káàbọ̀', 'Sannu', 'Mbote', 'Moni', 'Kedu', 'Nnọọ', 'Akwaba',
+  'Bula', 'Kia ora', 'Mālō e lelei', 'Talofa', 'Ia orana', 'Kamusta',
+  'Mabuhay', 'Selamat', 'Halo', 'Yassas', 'γεια σου', 'Salam', 'Szia',
+  'Jó napot', 'Witaj', 'Pozdrav', 'Bok', 'Dobar dan', 'God dag', 'Hej',
+  'Guten Tag', 'Goedendag', 'Welkom', 'Добрий день', 'Вітаю', 'أهلاً',
+  'السلام عليكم', 'Selamat datang', 'Wilujeng'
+];
+
 const Home = () => {
   const typedRef = useRef(null);
+  const [greeting, setGreeting] = useState('Hello');
+
+  const changeGreeting = useCallback(() => {
+    setGreeting((current) => {
+      const choices = greetings.filter((word) => word !== current);
+      return choices[Math.floor(Math.random() * choices.length)];
+    });
+  }, []);
+
+  useEffect(() => {
+    changeGreeting();
+    const handleHomeVisit = () => changeGreeting();
+    const handleHashChange = () => {
+      if (window.location.hash === '#home' || window.location.hash === '#/') changeGreeting();
+    };
+    window.addEventListener('portfolio:home', handleHomeVisit);
+    window.addEventListener('hashchange', handleHashChange);
+    window.addEventListener('pageshow', handleHomeVisit);
+    return () => {
+      window.removeEventListener('portfolio:home', handleHomeVisit);
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('pageshow', handleHomeVisit);
+    };
+  }, [changeGreeting]);
+
 
   useEffect(() => {
     if (!typedRef.current) return undefined;
@@ -34,7 +74,7 @@ const Home = () => {
       <div className="hc-editorial max-width">
         <div className="hc-copy">
           <p className="hc-kicker"><span>01</span> SOFTWARE ENGINEER · AI BUILDER</p>
-          <p className="hc-hello">Hello, I'm Tanshi.</p>
+          <p className="hc-hello"><span key={greeting} className="hc-greeting-word">{greeting}</span>, I'm Tanshi.</p>
           <h1>Ideas into<br /><em>experiences.</em></h1>
           <p className="hc-description">I build thoughtful digital products, full-stack applications and AI-powered workflows. From the first sketch to the final deploy, I like making complex things feel simple.</p>
           <div className="hc-speciality"><span>FOCUSING ON</span><b ref={typedRef} /></div>
