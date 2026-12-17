@@ -53,7 +53,6 @@ const projects = [
     category: 'Full Stack',
     tags: ['AI'],
     title: 'Saffron & Stone',
-    tags: ['AI'],
     short: 'A full-stack restaurant ordering experience with customer accounts and an AI agent that can build the shopping bag.',
     description: 'A responsive multi-cuisine restaurant platform with menu discovery, customer accounts, order history, and an agentic AI food guide.',
     image: `${process.env.PUBLIC_URL}/images/rw.png`,
