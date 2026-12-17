@@ -53,6 +53,7 @@ const projects = [
     category: 'Full Stack',
     tags: ['AI'],
     title: 'Saffron & Stone',
+    tags: ['AI'],
     short: 'A full-stack restaurant ordering experience with customer accounts and an AI agent that can build the shopping bag.',
     description: 'A responsive multi-cuisine restaurant platform with menu discovery, customer accounts, order history, and an agentic AI food guide.',
     image: `${process.env.PUBLIC_URL}/images/rw.png`,
@@ -76,7 +77,7 @@ const projects = [
 
   {
     number: '05',
-    category: 'Backend',
+    category: 'Full Stack',
     title: 'Password Manager',
     short: 'A password vault with secure accounts, encrypted storage, and password generation.',
     description: 'A full-stack password manager with authentication and an encrypted credential vault.',
@@ -186,7 +187,7 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
   const touchStartRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const activeTech = selectedTech?.tech || null;
-  const featured = projects.find((project) => project.title === 'Saffron & Stone');
+  const featured = projects.find((project) => project.title === 'Sunset Point Hotel');
   const otherProjects = projects.filter((project) => project !== featured);
   const filteredProjects = useMemo(() => {
     if (activeTech) {
