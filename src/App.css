@@ -3710,3 +3710,85 @@ section[id] { scroll-margin-top:105px; }
     left: 5px !important;
   }
 }
+
+
+/* Assistant: draggable floating window, flexible sizing and voice controls. */
+.portfolio-assistant {
+  touch-action: pan-y;
+  will-change: transform;
+}
+.portfolio-chat-header {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.portfolio-chat-header:active { cursor: grabbing; }
+.portfolio-chat-panel {
+  resize: both;
+  min-width: min(320px,calc(100vw - 24px));
+  min-height: 360px;
+  max-width: min(680px,calc(100vw - 24px));
+  max-height: calc(100svh - 36px);
+}
+.portfolio-chat-form { display:flex; align-items:center; gap:8px; }
+.portfolio-chat-form .portfolio-chat-mic {
+  display:grid;
+  place-items:center;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  border:1px solid rgba(182,243,107,.3);
+  border-radius:12px;
+  background:rgba(182,243,107,.08);
+  color:#c7f19e;
+  cursor:pointer;
+}
+.portfolio-chat-form .portfolio-chat-mic.is-listening {
+  background:rgba(255,105,105,.16);
+  border-color:rgba(255,125,125,.65);
+  color:#ff9a9a;
+  animation:voice-pulse 1.1s ease-in-out infinite;
+}
+.portfolio-chat-voice-status {
+  padding:0 17px 9px;
+  color:#aeb9ad;
+  font:10px 'DM Mono',monospace;
+}
+.portfolio-chat-speak {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  padding:5px 8px;
+  border:1px solid rgba(182,243,107,.2);
+  border-radius:999px;
+  background:transparent;
+  color:#b9d99d;
+  font:10px 'DM Mono',monospace;
+  cursor:pointer;
+}
+@keyframes voice-pulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(255,125,125,.2); }
+  50% { box-shadow:0 0 0 7px rgba(255,125,125,0); }
+}
+
+/* Make every technology pass through the viewport much sooner. */
+.skills-mosaic-track { animation-duration:24s !important; }
+.skills-mosaic-row.row-2 .skills-mosaic-track { animation-duration:28s !important; }
+.skills-mosaic-row.row-3 .skills-mosaic-track { animation-duration:26s !important; }
+@media(max-width:700px) {
+  .portfolio-chat-panel {
+    resize:none !important;
+    width:calc(100vw - 24px) !important;
+    min-width:0 !important;
+    max-width:calc(100vw - 24px) !important;
+    min-height:0 !important;
+    max-height:calc(100svh - 100px) !important;
+  }
+  .portfolio-chat-header { cursor:grab; }
+  .portfolio-chat-form .portfolio-chat-mic { flex-basis:40px; width:40px; height:44px; }
+  .portfolio-chat-voice-status { font-size:9px; line-height:1.5; }
+  .skills-mosaic-track { animation-duration:20s !important; }
+  .skills-mosaic-row.row-2 .skills-mosaic-track { animation-duration:23s !important; }
+  .skills-mosaic-row.row-3 .skills-mosaic-track { animation-duration:22s !important; }
+}
