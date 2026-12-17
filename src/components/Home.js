@@ -85,7 +85,7 @@ const Home = () => {
             <div className="console-line console-indent"><span className="console-muted">04</span><span className="console-key">focus:</span> <span className="console-green">'Building useful products'</span>,</div>
             <div className="console-line console-indent"><span className="console-muted">05</span><span className="console-key">stack:</span> [</div>
             <div className="console-line console-indent-2"><span className="console-muted">06</span><span className="console-green">'React'</span>, <span className="console-green">'Node.js'</span>,</div>
-            <div className="console-line console-indent-2"><span className="console-muted">07</span><span className="console-green">'Python'</span>, <span className="console-green">'LLMs'</span></div>
+            <div className="console-line console-indent-2"><span className="console-muted">07</span><span className="console-green">'Python'</span>, <span className="console-green">'AI systems'</span></div>
             <div className="console-line console-indent"><span className="console-muted">08</span>],</div>
             <div className="console-line console-indent"><span className="console-muted">09</span><span className="console-key">mindset:</span> <span className="console-green">'Own it. Ship it. Improve it.'</span></div>
             <div className="console-line"><span className="console-muted">10</span>{'}'};</div>
