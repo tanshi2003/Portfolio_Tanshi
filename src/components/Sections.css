@@ -295,6 +295,7 @@ section.x, section.x.x-contact { padding:104px 0; }
 .x .xe-card { margin-left:32px; padding:20px 24px; border:1px solid #28302b; border-radius:10px; transition:border-color .2s, transform .2s, background .2s; }
 .x .xe-card:hover { border-color:#b6f36b; background:#19221b; transform:translateX(6px); }
 .x .xe-card h4 { font-size:18px; line-height:1.4; }
+.x .xe-impact { display:inline-flex; margin-top:12px; padding:7px 11px; border:1px solid rgba(182,243,107,.35); border-radius:7px; background:rgba(182,243,107,.08); color:#b6f36b; font-size:13px; font-weight:600; line-height:1.5; }
 .x .xe-card ul { margin:10px 0 0; padding:0; list-style:none; }
 .x .xe-card li { position:relative; margin-top:6px; padding-left:16px; color:#c0cac3; font-size:14.5px; line-height:1.7; }
 .x .xe-card li::before { content:''; position:absolute; left:0; top:.75em; width:6px; height:2px; background:#b6f36b; }
