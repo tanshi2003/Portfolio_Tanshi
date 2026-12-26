@@ -1,48 +1,52 @@
 import React, { useEffect, useRef } from 'react';
 
 const experiences = [
- {
-  index:'01',
-  company:'QualityAI (formerly known as Qualitest Group)',
-  duration:'Feb 2026 – Present',
-  logo:`${process.env.PUBLIC_URL}/images/Qualityai.png`,
-  clientLogo:`${process.env.PUBLIC_URL}/images/Google.png`,
-  markClass:'qualitest',
-  roles:[
-   {
-    role:'Graduate Engineer',
-    duration:'Jul 2026 – Present',
-    toolkit:['JavaScript','HTML / CSS','Google Apps Script','Workflow automation'],
-    points:[
-     'Design web trackers and workflow automation solutions using JavaScript, HTML, CSS, and Google Apps Script.',
-     'Lead workflow automation and contribute to bug triage, issue analysis, and resolution.'
+  {
+    index: '01',
+    company: 'QualityAI (formerly Qualitest Group)',
+    duration: 'Feb 2026 – Present',
+    logo: `${process.env.PUBLIC_URL}/images/Qualityai.png`,
+    clientLogo: `${process.env.PUBLIC_URL}/images/Google.png`,
+    markClass: 'qualitest',
+    roles: [
+      {
+        role: 'Graduate Engineer',
+        duration: 'Jul 2026 – Present',
+        toolkit: ['JavaScript', 'HTML', 'CSS', 'Google Apps Script', 'Dashboard Development', 'Workflow Automation'],
+        highlight: '4 dashboards built and adopted for ongoing internal company use',
+        points: [
+          'Designed and developed 4 operational dashboards, along with multiple custom trackers, to improve visibility into workflows and day-to-day execution.',
+          'Built practical, user-friendly internal tools using JavaScript, HTML, CSS, and Google Apps Script, translating team requirements into working solutions.',
+          'Delivered dashboards and trackers that are actively used within the company, helping teams centralise information and monitor work more efficiently.',
+          'Collaborate with stakeholders to understand process gaps, refine requirements, and improve existing tracking and reporting workflows.'
+        ]
+      },
+      {
+        role: 'Global Scale & Language Specialist (SLS)',
+        duration: 'Feb 2026 – Jul 2026',
+        toolkit: ['AI Training', 'LLM Evaluation', 'Data Validation', 'Feature Testing', 'Quality Analysis'],
+        points: [
+          'Worked on global-scale product workflows across AI, data, and operations, with a focus on feature validation, quality, and optimisation.',
+          'Supported AI training and evaluation workflows through multilingual data review, validation, and issue analysis.',
+          'Partnered with cross-functional teams to identify quality gaps and support product improvements.'
+        ]
+      }
     ]
-   },
-   {
-    role:'Global Scale & Language Specialist (SLS)',
-    duration:'Feb 2026 – Jul 2026',
-    toolkit:['AI training','LLM evaluation','Data validation','Feature testing'],
-    points:[
-     'Worked across technology, data, and operations, focusing on feature testing, validation, and optimisation for global products.',
-     'Contributed to AI training workflows, data quality, and product support.'
+  },
+  {
+    index: '02',
+    role: 'Full Stack Developer Intern',
+    company: 'Pedestal Techno World Pvt. Ltd.',
+    duration: 'Jan 2025 – Jun 2025',
+    logo: `${process.env.PUBLIC_URL}/images/Pedestal.png`,
+    markClass: 'pedestal',
+    toolkit: ['React', 'Node.js', 'Git', 'Render', 'Netlify'],
+    points: [
+      'Developed frontend and backend features for web applications using React.js and Node.js.',
+      'Worked across requirements, implementation, API integration, testing, deployment, and bug fixes.',
+      'Used Git and deployment platforms including Render and Netlify to ship and maintain application features.'
     ]
-   }
-  ]
- },
- {
-  index:'02',
-  role:'Full Stack Developer Intern',
-  company:'Pedestal Techno World Pvt. Ltd.',
-  duration:'Jan 2025 – Jun 2025',
-  logo:`${process.env.PUBLIC_URL}/images/Pedestal.png`,
-  markClass:'pedestal',
-  toolkit:['React','Node.js','Git','Render','Netlify'],
-  points:[
-   'Developed frontend and backend features for web applications using React.js and Node.js.',
-   'Worked across application requirements, implementation, API integration, testing, deployment, and bug fixes.',
-   'Used Git and deployment platforms including Render and Netlify to ship and maintain application features.'
-  ]
- },
+  }
 ];
 
 export default function Experience() {
@@ -60,14 +64,17 @@ export default function Experience() {
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   return (
     <section className="x x-experience" id="experience">
       <div className="x-wrap">
         <h2 className="x-title">Experience</h2>
-        <p className="x-text">A closer look at the teams, products, and real-world problems that have shaped my engineering journey.</p>
+        <p className="x-text">Building useful products, improving workflows, and turning real operational needs into tools teams can rely on.</p>
 
         <div className="xe" ref={listRef}>
           {experiences.map((exp) => (
@@ -86,6 +93,7 @@ export default function Experience() {
                   <p className="xe-date">{role.duration}</p>
                   <div className="xe-card">
                     <h4>{role.role}</h4>
+                    {role.highlight && <p className="xe-impact">{role.highlight}</p>}
                     <ul>{role.points.map((point) => <li key={point}>{point}</li>)}</ul>
                     <div className="x-tags">{role.toolkit.map((tag) => <span key={tag}>{tag}</span>)}</div>
                   </div>
