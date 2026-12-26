@@ -12,23 +12,23 @@ const experiences = [
       {
         role: 'Graduate Engineer',
         duration: 'Jul 2026 – Present',
-        toolkit: ['JavaScript', 'HTML', 'CSS', 'Google Apps Script', 'Dashboard Development', 'Workflow Automation'],
-        highlight: '4 dashboards built and adopted for ongoing internal company use',
+        toolkit: ['JavaScript', 'HTML', 'CSS', 'Google Apps Script', 'Dashboard Development', 'Process Automation'],
+        highlight: 'Built 4 dashboards and multiple trackers now used internally across the company',
         points: [
-          'Designed and developed 4 operational dashboards, along with multiple custom trackers, to improve visibility into workflows and day-to-day execution.',
-          'Built practical, user-friendly internal tools using JavaScript, HTML, CSS, and Google Apps Script, translating team requirements into working solutions.',
-          'Delivered dashboards and trackers that are actively used within the company, helping teams centralise information and monitor work more efficiently.',
-          'Collaborate with stakeholders to understand process gaps, refine requirements, and improve existing tracking and reporting workflows.'
+          'Owned the development of four operational dashboards and multiple trackers, taking them from team requirements to tools adopted for ongoing internal use.',
+          'Translated operational processes into clear dashboards and structured tracking workflows, making information easier for teams to access and monitor.',
+          'Developed and refined internal tools with JavaScript, HTML, CSS, and Google Apps Script, incorporating stakeholder feedback and evolving requirements.',
+          'Worked with teams to identify reporting gaps, improve data visibility, and make day-to-day processes easier to manage.'
         ]
       },
       {
         role: 'Global Scale & Language Specialist (SLS)',
         duration: 'Feb 2026 – Jul 2026',
-        toolkit: ['AI Training', 'LLM Evaluation', 'Data Validation', 'Feature Testing', 'Quality Analysis'],
+        toolkit: ['AI Training', 'LLM Evaluation', 'Multilingual Data', 'Feature Validation', 'Quality Analysis'],
         points: [
-          'Worked on global-scale product workflows across AI, data, and operations, with a focus on feature validation, quality, and optimisation.',
-          'Supported AI training and evaluation workflows through multilingual data review, validation, and issue analysis.',
-          'Partnered with cross-functional teams to identify quality gaps and support product improvements.'
+          'Contributed to global-scale AI product workflows, focusing on multilingual data quality, feature validation, and evaluation.',
+          'Reviewed and validated data used in AI training workflows, identifying inconsistencies and quality issues.',
+          'Analysed product behaviour and workflow issues to support accurate evaluations and improve overall output quality.'
         ]
       }
     ]
@@ -40,11 +40,14 @@ const experiences = [
     duration: 'Jan 2025 – Jun 2025',
     logo: `${process.env.PUBLIC_URL}/images/Pedestal.png`,
     markClass: 'pedestal',
-    toolkit: ['React', 'Node.js', 'Git', 'Render', 'Netlify'],
+    highlight: 'Project Team Lead for TeleCRM, a role-based lead management system',
+    toolkit: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs', 'JWT', 'Team Leadership'],
     points: [
-      'Developed frontend and backend features for web applications using React.js and Node.js.',
-      'Worked across requirements, implementation, API integration, testing, deployment, and bug fixes.',
-      'Used Git and deployment platforms including Render and Netlify to ship and maintain application features.'
+      'Led the TeleCRM project team, planning development work, delegating tasks, tracking deadlines, and coordinating delivery.',
+      'Helped build the CRM from the ground up, developing frontend functionality in React.js and backend services with Node.js and Express.js.',
+      'Implemented and integrated application features for lead handling, user management, lead assignment, and campaign operations.',
+      'Worked with MySQL for data storage and integration, and contributed to REST APIs and authentication workflows.',
+      'Collaborated with the team to troubleshoot issues, review implementation progress, and deliver working features for a live project.'
     ]
   }
 ];
@@ -93,7 +96,7 @@ export default function Experience() {
                   <p className="xe-date">{role.duration}</p>
                   <div className="xe-card">
                     <h4>{role.role}</h4>
-                    {role.highlight && <p className="xe-impact">{role.highlight}</p>}
+                    {(role.highlight || exp.highlight) && <p className="xe-impact">{role.highlight || exp.highlight}</p>}
                     <ul>{role.points.map((point) => <li key={point}>{point}</li>)}</ul>
                     <div className="x-tags">{role.toolkit.map((tag) => <span key={tag}>{tag}</span>)}</div>
                   </div>
