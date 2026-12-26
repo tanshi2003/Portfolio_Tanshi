@@ -8,14 +8,7 @@ import {
 import './HomeCinematic.css';
 
 const greetings = [
-  'Hello', 'Hola', 'Bonjour', 'Ciao', 'Olá', 'Hallo', 'Xin chào', 'Ahoj', 'Dobrý deň',
-  'Cześć', 'Dzień dobry', 'Здравей', 'Здраво', 'Bună', 'Salut', 'Tere',
-  'Sveiki', 'Labas', 'Moikka', 'Hei', 'Halló', 'Sawubona', 'Molo', 'Jambo',
-  'Habari', 'Ẹ káàbọ̀', 'Sannu', 'Mbote', 'Moni', 'Kedu', 'Nnọọ', 'Akwaba',
-  'Bula', 'Kia ora', 'Mālō e lelei', 'Talofa', 'Ia orana', 'Kamusta',
-  'Mabuhay', 'Selamat', 'Halo', 'Yassas', 'Salam', 'Szia',
-  'Jó napot', 'Witaj', 'Pozdrav', 'Bok', 'Dobar dan', 'God dag', 'Hej',
-  'Guten Tag', 'Goedendag', 'Welkom'
+  'Hello', 'Hola', 'Bonjour', 'Ciao', 'Olá', 'Hallo', 'Xin chào', 'Ahoj', 'Hei', 'Halló', 'Halo'
 ];
 
 const wallColumns = [
@@ -133,7 +126,7 @@ const Home = () => {
         <div className="hc-copy">
           <p className="hc-hello">
             <span key={greeting} className="hc-greeting-word">{greeting}</span>
-            , I'm Tanshi Khandelwal, software engineer
+            , I'm Tanshi Khandelwal !
           </p>
 
           <h1>Ideas into<br />experiences</h1>
