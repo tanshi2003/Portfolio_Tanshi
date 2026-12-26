@@ -10,6 +10,7 @@ import {
   SiSupabase, SiRedis, SiTypescript, SiSqlite, SiExpo, SiGoogle
 } from 'react-icons/si';
 import { projects, projectMatchesTech } from './Projects';
+import useMedia from './useMedia';
 
 const groups = [
   { code:'01', title:'Frontend & Mobile', skills:[
@@ -38,11 +39,15 @@ const flatSkills = groups.flatMap((group) => group.skills.map(([name, icon]) => 
 // Python and JavaScript sit in two groups, so count names once.
 export const skillCount = new Set(flatSkills.map((item)=>item.name)).size;
 
+// The small copies of the screenshots are enough at this size.
+const thumb = (project) => project.image.replace('/images/', '/images/web/').replace(/\.\w+$/, '.webp');
+
 const linkedNames = [...new Set(flatSkills.filter((item) => item.count > 0).map((item) => item.name))];
 
 export default function Skills({ onSelectTech }) {
   const [tab, setTab] = useState(0);
   const [hovered, setHovered] = useState(null);
+  const isNarrow = useMedia('(max-width: 700px)');
   const linkedSkills = linkedNames.length;
   const group = groups[tab];
   const rows = group.skills
@@ -64,7 +69,7 @@ export default function Skills({ onSelectTech }) {
     <section className="x x-skills" id="skills">
       <div className="x-wrap">
         <h2 className="x-title">The stack behind the work</h2>
-        <p className="x-text">{skillCount} technologies, {linkedSkills} of them used in the projects here. Each lit square is a project built with that technology. Select a row to filter the work below.</p>
+        <p className="x-text">{skillCount} technologies, {linkedSkills} of them used in the projects here. {isNarrow ? 'Tap one to see the projects built with it.' : 'Each lit square is a project built with that technology. Select a row to filter the work below.'}</p>
 
         <div className="xm">
           <div className="xm-tabs" role="tablist" aria-label="Technology groups" onKeyDown={onKeyDown}>
@@ -77,30 +82,32 @@ export default function Skills({ onSelectTech }) {
           </div>
 
           <div id="stack-panel" role="tabpanel" aria-labelledby={`stack-tab-${group.code}`}>
-            <div className="xm-row xm-head" aria-hidden="true">
+            {!isNarrow && <div className="xm-row xm-head" aria-hidden="true">
               <span />
               <span className="xm-cells">
                 {projects.map((project) => (
-                  <img key={project.title} src={project.image} alt="" title={project.title} loading="lazy" className={focus?.used.includes(project) ? 'is-on' : ''} />
+                  <img key={project.title} src={thumb(project)} alt="" title={project.title} loading="lazy" className={focus?.used.includes(project) ? 'is-on' : ''} />
                 ))}
               </span>
               <span />
-            </div>
+            </div>}
             {used.map((row) => (
               <button type="button" key={row.name} className={`xm-row ${focus?.name === row.name ? 'is-active' : ''}`}
                 onMouseEnter={() => setHovered(row.name)} onFocus={() => setHovered(row.name)}
                 onClick={() => { setHovered(row.name); onSelectTech?.(row.name); }}
                 aria-label={`Show projects using ${row.name}: ${row.used.map((project) => project.title).join(', ')}`}>
                 <span className="xm-name">{row.icon}{row.name}</span>
-                <span className="xm-cells">
+                {isNarrow ? (
+                  <span className="xm-shots">{row.used.slice(0, 4).map((project) => <img key={project.title} src={thumb(project)} alt="" loading="lazy" />)}</span>
+                ) : <span className="xm-cells">
                   {projects.map((project) => <i key={project.title} title={project.title} className={row.used.includes(project) ? 'is-on' : ''} />)}
-                </span>
+                </span>}
                 <span className="xm-count">{row.used.length}</span>
               </button>
             ))}
           </div>
 
-          {focus && <p className="xm-note" aria-live="polite"><b>{focus.name}</b> in {focus.used.map((project) => project.title).join(', ')}</p>}
+          {!isNarrow && focus && <p className="xm-note" aria-live="polite"><b>{focus.name}</b> in {focus.used.map((project) => project.title).join(', ')}</p>}
           {unused.length > 0 && <p className="xm-note">Also in my toolkit: {unused.map((row) => row.name).join(', ')}</p>}
         </div>
       </div>
