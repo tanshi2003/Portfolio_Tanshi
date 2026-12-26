@@ -4057,3 +4057,25 @@ section[id] { scroll-margin-top:105px; }
   .about-v2-stat-link b,
   .about-v2-stat-link small { transition:none; }
 }
+
+/* Design B: shared type and menu */
+body, button, input, textarea { font-family:'DM Sans', system-ui, sans-serif; }
+#root em { font-family:inherit; font-style:normal; letter-spacing:inherit; }
+header.navbar.navbar-centered, header.navbar.navbar-centered.sticky { background:transparent !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+header.navbar.navbar-centered.sticky { background:#0b0d0f !important; border-bottom:1px solid #232d26 !important; }
+.navbar .menu li a, .navbar .menu li a.active { background:transparent !important; border-color:transparent !important; box-shadow:none !important; font-size:14px; }
+.navbar .menu li a.active, .navbar .menu li a:hover { color:#f0f2ef !important; }
+@media(min-width:901px) {
+  header.navbar .nav-inner.nav-centered-inner, header.navbar.sticky .nav-inner.nav-centered-inner { justify-content:flex-end !important; background:transparent !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+@media(min-width:901px) {
+  header.navbar.navbar-centered > .nav-inner.nav-centered-inner { width:100% !important; max-width:none !important; margin:0 !important; padding:0 48px !important; min-height:72px; }
+}
+@media(min-width:901px) { .navbar > a.navbar-brand-mark { top:17px !important; transform:none; } }
+@media(max-width:700px) {
+  header.navbar.navbar-centered, header.navbar.navbar-centered.sticky { top:0 !important; height:80px !important; }
+  .navbar > a.navbar-brand-mark { top:22px !important; }
+}
+@media(min-width:901px) { header.navbar.navbar-centered, header.navbar.navbar-centered.sticky { top:0 !important; } .navbar > a.navbar-brand-mark { top:14px !important; } }
+@media(min-width:901px) { .navbar .brand-monogram { font-size:36px !important; } .navbar .brand-caption { margin-top:6px !important; font-size:8px !important; } }
+@media(max-width:700px) { .navbar .brand-caption { font-size:7px !important; } }

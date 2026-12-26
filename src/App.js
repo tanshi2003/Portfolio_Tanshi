@@ -10,6 +10,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import PortfolioAssistant from './components/PortfolioAssistant';
 import './App.css';
+import './components/Sections.css';
 
 function App() {
   const [selectedStackTech, setSelectedStackTech] = useState(null);

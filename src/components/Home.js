@@ -2,8 +2,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Typed from 'typed.js';
 import {
-  FaArrowUpRightFromSquare,
-  FaArrowDown,
   FaGithub,
   FaLinkedinIn
 } from 'react-icons/fa6';
@@ -20,7 +18,14 @@ const greetings = [
   'Guten Tag', 'Goedendag', 'Welkom'
 ];
 
+const wallColumns = [
+  ['pw', 'work-7', 'ttt', 'work-9'],
+  ['rw', 'framecheck', 'work-11', 'snake'],
+  ['work-11', 'work-4', 'rps', 'rw']
+];
+
 const Home = () => {
+  const stageRef = useRef(null);
   const typedRef = useRef(null);
   const [greeting, setGreeting] = useState('Hello');
 
@@ -56,6 +61,38 @@ const Home = () => {
     };
   }, [changeGreeting]);
 
+  // The wall of project screens drifts with scroll and tilts toward the pointer.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!stage || still) return undefined;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const paint = () => {
+      frame = 0;
+      stage.style.setProperty('--drift', `${Math.min(window.scrollY, 1000) * 0.22}px`);
+      stage.style.setProperty('--tilt-x', `${pointerY * -5}deg`);
+      stage.style.setProperty('--tilt-y', `${pointerX * 7}deg`);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const onPointer = (event) => {
+      if (event.pointerType !== 'mouse') return;
+      pointerX = event.clientX / window.innerWidth - 0.5;
+      pointerY = event.clientY / window.innerHeight - 0.5;
+      queue();
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('pointermove', onPointer);
+    };
+  }, []);
+
   useEffect(() => {
     if (!typedRef.current) return undefined;
 
@@ -78,23 +115,28 @@ const Home = () => {
   }, []);
 
   return (
-    <section className="home home-cinematic" id="home">
-      <div className="hc-grain" aria-hidden="true" />
-      <div className="hc-orb hc-orb-one" aria-hidden="true" />
-      <div className="hc-orb hc-orb-two" aria-hidden="true" />
+    <section className="home home-cinematic" id="home" ref={stageRef}>
+      <div className="hc-wall-view" aria-hidden="true">
+        <div className="hc-wall">
+          {wallColumns.map((column) => (
+            <div className="hc-column" key={column[0]}>
+              {column.map((shot) => (
+                <img key={shot} src={`${process.env.PUBLIC_URL}/images/web/${shot}.webp`} alt="" />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="hc-shade" aria-hidden="true" />
 
       <div className="hc-editorial max-width">
         <div className="hc-copy">
-          <p className="hc-kicker"> SOFTWARE ENGINEER · AI BUILDER</p>
-
           <p className="hc-hello">
-            <span key={greeting} className="hc-greeting-word">
-              {greeting}
-            </span>
-            , I'm Tanshi Khandelwal !
+            <span key={greeting} className="hc-greeting-word">{greeting}</span>
+            , I'm Tanshi Khandelwal, software engineer
           </p>
 
-          <h1>Ideas into<br /><em>experiences</em></h1>
+          <h1>Ideas into<br />experiences</h1>
 
           <p className="hc-description">
             I build thoughtful digital products, full-stack applications and
@@ -102,77 +144,18 @@ const Home = () => {
             I like making complex things feel simple.
           </p>
 
-          <div className="hc-speciality">
-            <span>FOCUSING ON</span>
-            <b ref={typedRef} />
-          </div>
+          <p className="hc-speciality">
+            Focusing on <b ref={typedRef} />
+          </p>
 
           <div className="hc-actions">
-            <a className="hc-primary" href="#projects">
-              Explore my work <FaArrowUpRightFromSquare />
-            </a>
-            <a
-              className="hc-secondary"
-              href="mailto:tanshikhandelwal03@gmail.com"
-            >
-              Let's talk <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="hc-gallery" aria-label="Selected project previews">
-          <div className="hc-gallery-orbit" />
-
-          <figure className="hc-shot hc-shot-main">
-            <img
-              src={`${process.env.PUBLIC_URL}/images/rw.png`}
-              alt="Restaurant platform project preview"
-            />
-            <figcaption>
-              <span>01 / PRODUCT EXPERIENCE</span>
-              <b>Saffron & Stone</b>
-            </figcaption>
-          </figure>
-
-          <figure className="hc-shot hc-shot-top">
-            <img
-              src={`${process.env.PUBLIC_URL}/images/framecheck.png`}
-              alt="FrameCheck video quality project preview"
-            />
-            <figcaption>
-              <span>02 / AI TOOLING</span>
-              <b>FrameCheck</b>
-            </figcaption>
-          </figure>
-
-          <figure className="hc-shot hc-shot-bottom">
-            <img
-              src={`${process.env.PUBLIC_URL}/images/work-7.png`}
-              alt="Sunset Point Hotel platform preview"
-            />
-            <figcaption>
-              <span>03 / FULL STACK + AI</span>
-              <b>Sunset Point Hotel</b>
-            </figcaption>
-          </figure>
-
-          <div className="hc-stamp">
-            <span>BUILD</span>
-            <b>✳</b>
-            <span>WITH INTENT</span>
+            <a className="hc-primary" href="#projects">Explore my work</a>
+            <a className="hc-secondary" href="mailto:tanshikhandelwal03@gmail.com">Let's talk</a>
           </div>
         </div>
       </div>
 
       <div className="hc-bottom max-width">
-        <div className="hc-stack">
-          <span>IN MY TOOLKIT</span>
-          <b>REACT</b><i />
-          <b>PYTHON</b><i />
-          <b>JAVASCRIPT</b><i />
-          <b>AI SYSTEMS</b>
-        </div>
-
         <div className="hc-socials">
           <a
             href="https://github.com/tanshi2003"
@@ -183,7 +166,7 @@ const Home = () => {
             <FaGithub />
           </a>
           <a
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/tanshi-khandelwal-30a1b8209"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
@@ -193,10 +176,6 @@ const Home = () => {
         </div>
       </div>
 
-      <a className="hc-scroll" href="#about">
-        <span>SCROLL TO EXPLORE</span>
-        <FaArrowDown />
-      </a>
     </section>
   );
 };

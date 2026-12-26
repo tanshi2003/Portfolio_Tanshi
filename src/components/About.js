@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaDownload, FaArrowUpRightFromSquare, FaBolt, FaUsers, FaChartLine } from 'react-icons/fa6';
+import { skillCount } from './Skills';
 
 const highlights = [
   { icon: <FaBolt />, label: 'Product-minded' },
@@ -16,7 +17,7 @@ const profileFacts = [
 const stats = [
   { value: '10', label: 'Projects showcased', href: '#projects', hint: 'Explore selected work' },
   { value: '2025', label: 'B.Tech graduate', href: '#experience', hint: 'View education & experience' },
-  { value: '41', label: 'Technologies known', href: '#skills', hint: 'Explore the tech stack' },
+  { value: String(skillCount), label: 'Technologies known', href: '#skills', hint: 'Explore the tech stack' },
   { value: '03', label: 'Core focus areas', href: '#services', hint: 'Explore core services' },
 ];
 

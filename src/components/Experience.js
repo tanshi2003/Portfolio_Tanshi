@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react';
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa6';
+import React, { useEffect, useRef } from 'react';
 
 const experiences = [
  {
@@ -47,25 +46,55 @@ const experiences = [
 ];
 
 export default function Experience() {
- const trackRef=useRef(null);
- const [active,setActive]=useState(0);
- const scroll=(direction)=>{const el=trackRef.current;if(!el)return;const next=Math.max(0,Math.min(experiences.length-1,active+direction));setActive(next);el.scrollTo({left:el.children[next]?.offsetLeft-el.offsetLeft||0,behavior:'smooth'});};
- const onScroll=()=>{const el=trackRef.current;if(el)setActive(Math.max(0,Math.min(experiences.length-1,Math.round(el.scrollLeft/Math.max(1,el.clientWidth+18)))));};
- return <section className="experience-v2 experience-carousel" id="experience">
-  <div className="about-v2-shell">
-   <header className="about-v2-experience-heading">
-    <div><span className="about-v2-kicker">02 / THE JOURNEY</span><h3>Experience</h3><p className="experience-v2-intro">A closer look at the teams, products, and real-world problems that have shaped my engineering journey.</p></div>
-    <div className="experience-carousel-controls"><span className="experience-carousel-count"><b>0{active+1}</b> / 0{experiences.length}</span><button type="button" onClick={()=>scroll(-1)} disabled={active===0} aria-label="Previous experience"><FaArrowLeft/></button><button type="button" onClick={()=>scroll(1)} disabled={active===experiences.length-1} aria-label="Next experience"><FaArrowRight/></button></div>
-   </header>
-   <div className="experience-carousel-track" ref={trackRef} onScroll={onScroll} aria-label="Career experience carousel">
-    {experiences.map((exp,index)=><article className="experience-slide" key={exp.index}>
-      <div className="experience-slide-brand"><div className={`experience-company-logo ${exp.markClass}`}><img className="experience-employer-logo" src={exp.logo} alt={`${exp.company} logo`} /></div><div className="experience-company-heading"><span className="experience-slide-index">EXPERIENCE / {exp.index}</span><h4>{exp.company}</h4>{exp.clientLogo&&<span className="experience-client"><img src={exp.clientLogo} alt="" />Client: Google</span>}{index===0&&<span className="experience-current-label">CURRENT</span>}</div><time>{exp.duration}</time></div>
-      <div className="experience-slide-content">{exp.roles ? <div className="experience-role-timeline">{exp.roles.map((role,roleIndex)=><section className="experience-role-entry" key={role.role}><div className="experience-role-entry-heading"><div><span className="experience-role-label">ROLE / 0{roleIndex+1}</span><h5>{role.role}</h5></div><time>{role.duration}</time></div><div className="experience-slide-tags">{role.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div><ul>{role.points.map(point=><li key={point}>{point}</li>)}</ul></section>)}</div> : <><div><span className="experience-role-label">ROLE</span><h5>{exp.role}</h5><div className="experience-slide-tags">{exp.toolkit.map(tag=><span key={tag}>{tag}</span>)}</div></div><ul>{exp.points.map(point=><li key={point}>{point}</li>)}</ul></>}</div>
-      <span className="experience-slide-watermark">0{index+1}</span>
-    </article>)}
-   </div>
-   <div className="experience-carousel-progress"><span style={{width:`${((active+1)/experiences.length)*100}%`}}/></div>
-   <p className="experience-carousel-hint">USE THE ARROWS OR SCROLL HORIZONTALLY TO EXPLORE</p>
-  </div>
- </section>;
+  const listRef = useRef(null);
+
+  // The line beside the roles fills as you read down it.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    const update = () => {
+      const box = list.getBoundingClientRect();
+      const read = (window.innerHeight * 0.65 - box.top) / (box.height || 1);
+      list.style.setProperty('--read', Math.max(0, Math.min(1, read)).toFixed(3));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+
+  return (
+    <section className="x x-experience" id="experience">
+      <div className="x-wrap">
+        <h2 className="x-title">Experience</h2>
+        <p className="x-text">A closer look at the teams, products, and real-world problems that have shaped my engineering journey.</p>
+
+        <div className="xe" ref={listRef}>
+          {experiences.map((exp) => (
+            <article className="xe-job" key={exp.index}>
+              <header className="xe-company">
+                <span className="xe-logo"><img src={exp.logo} alt="" /></span>
+                <div>
+                  <h3>{exp.company}</h3>
+                  <p>{exp.duration}</p>
+                </div>
+                {exp.clientLogo && <p className="xe-client"><img src={exp.clientLogo} alt="" />Client: Google</p>}
+              </header>
+
+              {(exp.roles || [exp]).map((role) => (
+                <section className={`xe-role ${role.duration.includes('Present') ? 'is-current' : ''}`} key={role.role}>
+                  <p className="xe-date">{role.duration}</p>
+                  <div className="xe-card">
+                    <h4>{role.role}</h4>
+                    <ul>{role.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                    <div className="x-tags">{role.toolkit.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  </div>
+                </section>
+              ))}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
-import { FaCode, FaDiagramProject, FaWandMagicSparkles, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import React, { useEffect, useState } from 'react';
 
 const services = [
- { icon:<FaCode/>, slug:'web', title:'Full-stack product development', short:'From polished interfaces to dependable APIs, I build complete web experiences that solve practical problems.', detail:'I work across frontend architecture, backend services, database integration, authentication, responsive UI, and deployment. The goal is a product that feels cohesive from the first click to the last API response.', tags:['React','Next.js','Node.js','FastAPI'] },
- { icon:<FaWandMagicSparkles/>, slug:'ai', title:'AI & intelligent workflows', short:'I bring AI capabilities into products through useful assistants, retrieval workflows, and language-model integrations.', detail:'This includes LLM-powered features, RAG patterns, prompt design, evaluation workflows, NLP, and connecting models to real application data with clear, useful user experiences.', tags:['LLMs','RAG','Gemini API','LangChain'] },
- { icon:<FaDiagramProject/>, slug:'flow', title:'Automation & product engineering', short:'I turn repetitive processes and scattered information into connected tools, dashboards, and reliable workflows.', detail:'I build internal tools, data-connected dashboards, API integrations, validation flows, and automation that reduce manual work while keeping systems observable and maintainable.', tags:['Python','Apps Script','APIs','Data workflows'] },
+ { slug:'web', shot:'work-7.png', seenIn:'Sunset Point Hotel', title:'Full-stack product development', short:'From polished interfaces to dependable APIs, I build complete web experiences that solve practical problems.', detail:'I work across frontend architecture, backend services, database integration, authentication, responsive UI, and deployment. The goal is a product that feels cohesive from the first click to the last API response.', tags:['React','Next.js','Node.js','FastAPI'], flow:['Interface','API','Database','Deploy'] },
+ { slug:'ai', shot:'rw.png', seenIn:'Saffron & Stone', title:'AI & intelligent workflows', short:'I bring AI capabilities into products through useful assistants, retrieval workflows, and language-model integrations.', detail:'This includes LLM-powered features, RAG patterns, prompt design, evaluation workflows, NLP, and connecting models to real application data with clear, useful user experiences.', tags:['LLMs','RAG','Gemini API','LangChain'], flow:['Question','Retrieval','Model','Answer'] },
+ { slug:'flow', shot:'work-9.png', seenIn:'TeleCRM', title:'Automation & product engineering', short:'I turn repetitive processes and scattered information into connected tools, dashboards, and reliable workflows.', detail:'I build internal tools, data-connected dashboards, API integrations, validation flows, and automation that reduce manual work while keeping systems observable and maintainable.', tags:['Python','Apps Script','APIs','Data workflows'], flow:['Input','Validation','Script','Dashboard'] },
 ];
 
 const Visual = ({type}) => {
@@ -14,29 +13,58 @@ const Visual = ({type}) => {
 };
 
 export default function Services() {
- const [expanded,setExpanded] = useState([]);
- const [showAll,setShowAll] = useState(false);
- const toggle = (slug) => { setShowAll(false); setExpanded((items)=>items.includes(slug)?items.filter((x)=>x!==slug):[...items,slug]); };
- return <section className="services section-dark services-showcase" id="services">
-  <div className="max-width">
-   <div className="section-heading reveal">
-    <div><span className="section-kicker">WHAT I CAN BUILD</span><h2 className="title">Services & <span>specialisations</span></h2></div>
-    <button type="button" className="services-show-all" onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'Show more'} <span>{showAll?'−':'+'}</span></button>
-   </div>
-   <div className="services-showcase-grid">
-    {services.map((service,index)=>{
-      const open=showAll||expanded.includes(service.slug);
-      return <article className={`service-showcase-card service-showcase-${service.slug} ${index===1?'is-raised':''} ${open?'is-expanded':''}`} key={service.slug} style={{'--service-index':index}}>
-       <div className="service-showcase-art"><Visual type={service.slug}/><span className="service-showcase-number">0{index+1} / 03</span></div>
-       <div className="service-showcase-copy">
-        <div className="service-showcase-icon">{service.icon}</div>
-        <h3>{service.title}</h3><p>{service.short}</p>
-        {open&&<div className="service-showcase-detail"><p>{service.detail}</p><div className="service-tags">{service.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>}
-        <button type="button" className="service-showcase-toggle" onClick={()=>toggle(service.slug)} aria-expanded={open}>{open?'Show less':'Explore service'} <FaArrowUpRightFromSquare/></button>
-       </div>
-      </article>;
-    })}
-   </div>
-  </div>
- </section>;
+  const [active, setActive] = useState(0);
+  const service = services[active];
+  const [touched, setTouched] = useState(false);
+
+  // Steps through the three services until the visitor picks one.
+  useEffect(() => {
+    if (touched || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = setInterval(() => setActive((current) => (current + 1) % services.length), 4800);
+    return () => clearInterval(timer);
+  }, [touched]);
+
+  const onKeyDown = (event) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = (active + step + services.length) % services.length;
+    setActive(next);
+    document.getElementById(`service-tab-${services[next].slug}`)?.focus();
+  };
+
+  return (
+    <section className="x x-services" id="services">
+      <div className="x-wrap">
+        <h2 className="x-title">Services &amp; specialisations</h2>
+        <div className="x-services-grid" onPointerEnter={() => setTouched(true)} onFocus={() => setTouched(true)}>
+          <div>
+          <div className="x-service-list" role="tablist" aria-label="Services" aria-orientation="vertical" onKeyDown={onKeyDown}>
+            {services.map((item, index) => (
+              <button key={item.slug} id={`service-tab-${item.slug}`} type="button" role="tab" aria-selected={index === active}
+                aria-controls="service-panel" tabIndex={index === active ? 0 : -1}
+                onClick={() => setActive(index)} onMouseEnter={() => setActive(index)}>
+                <strong>{item.title}</strong>
+                <span>{item.short}</span>
+              </button>
+            ))}
+          </div>
+          <div className={`x-service-art service-showcase-${service.slug}`} key={`art-${service.slug}`} role="presentation"><Visual type={service.slug} /></div>
+          </div>
+
+          <div className="x-service-panel" id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${service.slug}`}>
+            <ol className="x-flow" key={`flow-${service.slug}`} aria-label={`How it fits together: ${service.flow.join(', then ')}`}>
+              {service.flow.map((step, index) => <li key={step} style={{ '--i': index }}>{step}</li>)}
+            </ol>
+            <figure className="x-tilt" key={service.slug}>
+              <img src={`${process.env.PUBLIC_URL}/images/${service.shot}`} alt={`${service.seenIn} preview`} loading="lazy" />
+              <figcaption>From my project {service.seenIn}</figcaption>
+            </figure>
+            <p>{service.detail}</p>
+            <div className="x-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

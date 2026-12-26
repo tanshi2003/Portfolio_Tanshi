@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { HashLink as Link } from 'react-router-hash-link';
 import { FaBars, FaXmark } from 'react-icons/fa6';
 
 const links = [
@@ -48,17 +47,17 @@ export default function Navbar() {
 
   return (
     <header className={`navbar navbar-centered ${isSticky ? 'sticky' : ''} ${isMenuActive ? 'menu-open' : ''}`}>
-      <Link className="navbar-brand-mark" to="/#home" onClick={() => { setMenuActive(false); setActive('home'); window.dispatchEvent(new Event('portfolio:home')); }} aria-label="Tanshi Khandelwal home">
+      <a className="navbar-brand-mark" href="#home" onClick={() => { setMenuActive(false); setActive('home'); window.dispatchEvent(new Event('portfolio:home')); }} aria-label="Tanshi Khandelwal home">
         <span className="brand-monogram">T<span>.</span>K</span>
         <span className="brand-caption">TANSHI KHANDELWAL</span>
-      </Link>
+      </a>
       <nav className="nav-inner nav-centered-inner" aria-label="Main navigation">
         <ul className={`menu menu-centered ${isMenuActive ? 'active' : ''}`}>
           {links.map(([label, id], index) => (
             <li key={id}>
-              <Link className={active === id ? 'active' : ''} to={`/#${id}`} smooth scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })} onClick={() => { setMenuActive(false); setActive(id); if (id === 'home') window.dispatchEvent(new Event('portfolio:home')); }}>
+              <a className={active === id ? 'active' : ''} href={`#${id}`} onClick={() => { setMenuActive(false); setActive(id); if (id === 'home') window.dispatchEvent(new Event('portfolio:home')); }}>
                 <span>{label}</span>
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

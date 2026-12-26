@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
@@ -6,7 +7,7 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
 const filters = ['All', 'Frontend', 'Full Stack', 'AI'];
 
-const projects = [
+export const projects = [
   {
     number: '01',
     category: 'Full Stack',
@@ -113,14 +114,14 @@ const projects = [
     number: '07',
     category: 'Full Stack',
     title: 'TeleCRM',
-    short: 'A role-based CRM for managing leads, teams, and campaigns.',
+    short: 'A role-based CRM for managing leads, teams, and campaigns, with calling from each lead.',
     description: 'A role-based CRM for managing leads, users, and campaigns.',
     image: `${process.env.PUBLIC_URL}/images/work-9.png`,
-    stack: ['React', 'Node.js', 'Express', 'MySQL', 'Socket.io'],
+    stack: ['React', 'Node.js', 'Express', 'MySQL', 'Socket.io', 'Tailwind CSS', 'JavaScript', 'JWT'],
     github: 'https://github.com/tanshi2003/telecrm_db',
     demo: 'https://tanshi2003.github.io/telecrm_db/',
     overview: 'A role-based CRM that brings lead tracking, team coordination, and campaign management into one workspace.',
-    contribution: 'Developed CRM workflows and interfaces for managing leads, users, and campaigns across role-based dashboards.',
+    contribution: 'Developed CRM workflows and interfaces for managing leads, users, and campaigns, with separate dashboards for admins, managers, callers, and field employees.',
   },
   {
     number: '08',
@@ -164,6 +165,10 @@ const projects = [
 ];
 
 const techAliases = {
+  'next.js': ['next.js', 'next.js 15'],
+  react: ['react', 'react 19'],
+  django: ['django', 'django 5.2'],
+  css3: ['css3', 'css'],
   'c++': ['c++', 'c++17'],
   'c++17': ['c++17'],
   express: ['express', 'express.js'],
@@ -173,7 +178,7 @@ const techAliases = {
   supabase: ['supabase auth', 'supabase edge functions'],
 };
 
-const projectMatchesTech = (project, techName) => {
+export const projectMatchesTech = (project, techName) => {
   const normalized = techName.trim().toLowerCase();
   const targets = techAliases[normalized] || [normalized];
   return project.stack.some((item) => targets.includes(item.trim().toLowerCase()));
@@ -246,48 +251,38 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
   }, []);
 
   const openProject = (project) => { setProjectDirection(1); setSelectedProject(project); };
-  const projectCard = (project, index) => (
-    <motion.article
-      key={project.title}
-      layout
-      id={`project-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`} className="project-card"
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : (index % 3) * 0.07 }}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-    >
-      <button type="button" className="project-card-visual" onClick={() => openProject(project)} aria-label={`View ${project.title} details`}>
+  const slugOf = (project) => project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const showFeatured = !activeTech && activeFilter === 'All';
+  const projectCard = (project, isFeatured) => (
+    <article key={project.title} id={`project-${slugOf(project)}`} className={`x-project ${isFeatured ? 'is-featured' : ''}`}>
+      <button type="button" className="x-project-shot" onClick={() => openProject(project)} aria-label={`View ${project.title} details`}>
         <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
-        <span className="project-card-arrow">↗</span>
       </button>
-      <div className="project-card-info">
-        <div className="project-card-title-line"><h3>{project.title}</h3></div>
+      <div className="x-project-info">
+        <h3>{project.title}</h3>
         <p>{project.short}</p>
+        <p className="x-project-stack">{project.stack.slice(0, isFeatured ? 8 : 4).join(', ')}</p>
+        <div className="x-project-links">
+          <button type="button" onClick={() => openProject(project)}>Details</button>
+          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer noopener">Live demo</a>}
+          {project.github && <a href={project.github} target="_blank" rel="noreferrer noopener">Source code</a>}
+        </div>
       </div>
-    </motion.article>
+    </article>
   );
 
   return (
-    <section className="projects" id="projects">
-      <div className="max-width projects-shell">
-        <header className="projects-header">
-          <div className="projects-heading-copy">
-            <span className="section-kicker">THE WORK</span>
-            <h2 className="title">Selected projects</h2>
-            <p className="projects-lead">A selection of applications, tools, and experiments I have built.</p>
+    <section className="x x-projects" id="projects">
+      <div className="x-wrap">
+        <header className="x-projects-header">
+          <div>
+            <h2 className="x-title">Selected projects</h2>
+            <p className="x-text">A selection of applications, tools, and experiments I have built.</p>
           </div>
-          <div className="project-filters" aria-label="Filter projects">
+          <div className="x-filters" aria-label="Filter projects">
             {filters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                className={`filter-btn ${!activeTech && activeFilter === filter ? 'active' : ''}`}
-                onClick={() => {
-                  onClearTech?.();
-                  setActiveFilter(filter);
-                }}
-              >
+              <button key={filter} type="button" aria-pressed={!activeTech && activeFilter === filter}
+                onClick={() => { onClearTech?.(); setActiveFilter(filter); }}>
                 {filter}
               </button>
             ))}
@@ -295,41 +290,19 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
         </header>
 
         {activeTech && (
-          <div className="projects-tech-banner" role="status">
-            <span>
-              SHOWING {String(filteredProjects.length).padStart(2, '0')} PROJECT{filteredProjects.length === 1 ? '' : 'S'} USING <strong>{activeTech}</strong>
-            </span>
-            <button type="button" className="projects-tech-clear" onClick={() => onClearTech?.()}>
-              Show all projects ×
-            </button>
+          <div className="x-banner" role="status">
+            <span>Showing {filteredProjects.length} project{filteredProjects.length === 1 ? '' : 's'} using <strong>{activeTech}</strong></span>
+            <button type="button" onClick={() => onClearTech?.()}>Show all projects</button>
           </div>
         )}
 
-        {!activeTech && activeFilter === 'All' && featured && (
-          <motion.article id="project-saffron-stone" className="project-feature" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
-            <button type="button" className="project-feature-image" onClick={() => openProject(featured)} aria-label={`Open ${featured.title} details`}>
-              <img src={featured.image} alt={`${featured.title} preview`} loading="lazy" />
-              <span className="project-feature-arrow">↗</span>
-            </button>
-            <div className="project-feature-copy">
-              <div className="project-feature-meta"><span>{featured.category}</span><span>FEATURED PROJECT</span></div>
-              <h3>{featured.title}</h3>
-              <p className="project-feature-tagline">{featured.description}</p>
-              <p>{featured.short}</p>
-              <div className="project-card-stack">{featured.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
-              <button type="button" className="project-explore" onClick={() => openProject(featured)}>Explore project <span>↗</span></button>
-            </div>
-          </motion.article>
-        )}
-
-        <div className="projects-grid" aria-label="Project gallery">
-          <AnimatePresence mode="popLayout">
-            {(!activeTech && activeFilter === 'All' ? otherProjects : filteredProjects).map(projectCard)}
-          </AnimatePresence>
+        {showFeatured && featured && projectCard(featured, true)}
+        <div className="x-project-grid" aria-label="Project gallery">
+          {(showFeatured ? otherProjects : filteredProjects).map((project) => projectCard(project, false))}
         </div>
       </div>
 
-      <AnimatePresence>
+      {createPortal(<AnimatePresence>
         {selectedProject && <motion.div className="project-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
           <div className="project-carousel-orbit" aria-label="Project navigation"><button type="button" className="project-orbit-arrow project-orbit-prev" onClick={(event) => { event.stopPropagation(); navigateProject(-1); }} aria-label="Previous project"><span className="orbit-arrow-glyph">‹</span></button><div className="project-orbit-progress" aria-label={`Project ${projects.findIndex((project) => project.title === selectedProject.title) + 1} of ${projects.length}`}>{projects.map((project, index) => <span key={project.title} className={project.title === selectedProject.title ? "active" : ""} />)}</div><button type="button" className="project-orbit-arrow project-orbit-next" onClick={(event) => { event.stopPropagation(); navigateProject(1); }} aria-label="Next project"><span className="orbit-arrow-glyph">›</span></button></div><motion.div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .985 }} onClick={(e) => e.stopPropagation()} onTouchStart={(event) => { const touch = event.touches[0]; touchStartRef.current = { x: touch.clientX, y: touch.clientY }; }} onTouchEnd={(event) => { if (!touchStartRef.current) return; const touch = event.changedTouches[0]; const dx = touch.clientX - touchStartRef.current.x; const dy = touch.clientY - touchStartRef.current.y; touchStartRef.current = null; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) navigateProject(dx < 0 ? 1 : -1); }}>
             <button type="button" className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details">×</button>
@@ -349,7 +322,7 @@ const Projects = ({ selectedTech = null, onClearTech }) => {
               </div>
             </motion.div>
           </motion.div></motion.div>}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </section>
   );
 };
